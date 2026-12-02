@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  workflows: write
 
 jobs:
   import:
@@ -29,7 +28,7 @@ jobs:
         run: |
           mkdir -p /tmp/pdfora-workflow
           cp .github/workflows/import-source-v2.yml /tmp/pdfora-workflow/import-source-v2.yml
-          rsync -a --delete --exclude='.git' --exclude='.github/workflows/import-source-v2.yml' /tmp/artefact/ ./
+          rsync -a --delete --exclude='.git' --exclude='.github/workflows/***' /tmp/artefact/ ./
           mkdir -p .github/workflows
           cp /tmp/pdfora-workflow/import-source-v2.yml .github/workflows/import-source-v2.yml
           cp README.md UPSTREAM_README.md
