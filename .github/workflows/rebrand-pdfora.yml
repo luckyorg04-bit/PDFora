@@ -1,0 +1,98 @@
+name: Rebrand Artefact as PDFora
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/rebrand-pdfora.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  rebrand:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Apply PDFora identity
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+
+          root = Path(".")
+          # Update Android application namespace and generated-source package references.
+          for base in [root / "android"]:
+              for p in base.rglob("*"):
+                  if not p.is_file() or p.suffix.lower() not in {".kt", ".kts", ".java", ".xml", ".gradle", ".properties", ".toml", ".rs"}:
+                      continue
+                  try:
+                      s = p.read_text(encoding="utf-8")
+                  except (UnicodeDecodeError, OSError):
+                      continue
+                  updated = s.replace("com.chethan616.clearpdf", "com.ghostgroup.pdfora")
+                  updated = updated.replace("com/chethan616/clearpdf", "com/ghostgroup/pdfora")
+                  if updated != s:
+                      p.write_text(updated, encoding="utf-8")
+
+          # Move Kotlin source folders to match the new namespace.
+          for base in [root / "android/app/src"]:
+              old_dirs = sorted([p for p in base.rglob("clearpdf") if p.is_dir() and p.parent.name == "chethan616"], key=lambda p: len(p.parts), reverse=True)
+              for old in old_dirs:
+                  new = old.parent.parent / "ghostgroup" / "pdfora"
+                  new.parent.mkdir(parents=True, exist_ok=True)
+                  if new.exists():
+                      raise SystemExit(f"Refusing to merge existing package directory: {new}")
+                  shutil.move(str(old), str(new))
+                  parent = old.parent
+                  try:
+                      parent.rmdir()
+                  except OSError:
+                      pass
+
+          # Root Gradle project label.
+          settings = root / "android/settings.gradle.kts"
+          s = settings.read_text(encoding="utf-8").replace('rootProject.name = "Artefact"', 'rootProject.name = "PDFora"')
+          settings.write_text(s, encoding="utf-8")
+
+          # App display name and user-facing product references in Android string resources.
+          for p in (root / "android/app/src/main/res").rglob("strings.xml"):
+              s = p.read_text(encoding="utf-8")
+              s = s.replace(">Artefact<", ">PDFora<")
+              s = s.replace("Open in Artefact", "Open in PDFora")
+              s = s.replace("Artefact is free and open source, for everyone.", "PDFora is free to use, with optional ads supporting development.")
+              s = s.replace("No ads, ever", "Free to use")
+              p.write_text(s, encoding="utf-8")
+
+          # Network access for consent and ad delivery; document processing remains local.
+          manifest = root / "android/app/src/main/AndroidManifest.xml"
+          s = manifest.read_text(encoding="utf-8")
+          s = s.replace(
+              '    <!-- No network permission, ever: Artefact works wholly on the device.',
+              '    <!-- Network access is used for consent and advertising; document processing stays on-device.'
+          )
+          marker = '    xmlns:tools="http://schemas.android.com/tools">'
+          if 'android.permission.INTERNET' not in s:
+              s = s.replace(marker, marker + '\n\n    <uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />', 1)
+          manifest.write_text(s, encoding="utf-8")
+
+          # Keep the public project README consistent with the actual first rebrand milestone.
+          readme = root / "README.md"
+          s = readme.read_text(encoding="utf-8")
+          s = s.replace("Planned Android application ID", "Android application ID")
+          s = s.replace("Source import completed; application ID, visual assets, network permission, consent and AdMob integration still require implementation and validation.", "Source imported and app identity renamed. Visual assets, consent flow and AdMob SDK/ad units still require implementation and validation.")
+          readme.write_text(s, encoding="utf-8")
+          PY
+
+      - name: Commit PDFora rebrand
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Rebrand Android app as PDFora"
+          git push origin HEAD:main
