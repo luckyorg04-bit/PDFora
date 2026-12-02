@@ -12,6 +12,6 @@
     android:targetCellWidth="2"
     android:targetCellHeight="2"
     android:updatePeriodMillis="0"
-    android:configure="com.chethan616.clearpdf.widget.WidgetPickActivity"
+    android:configure="com.ghostgroup.pdfora.widget.WidgetPickActivity"
     android:widgetFeatures="reconfigurable|configuration_optional"
     android:widgetCategory="home_screen" />

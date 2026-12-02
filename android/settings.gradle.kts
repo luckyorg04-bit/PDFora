@@ -21,6 +21,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Artefact"
+rootProject.name = "PDFora"
 include(":app")
 include(":backdrop")

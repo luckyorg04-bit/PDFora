@@ -10,8 +10,8 @@
   few, many). A string left out shows in English.
 -->
 <resources>
-    <string name="app_name" translatable="false">Artefact</string>
-    <string name="open_with">Open in Artefact</string>
+    <string name="app_name" translatable="false">PDFora</string>
+    <string name="open_with">Open in PDFora</string>
 
     <!-- Shared: buttons and words used on many screens -->
     <string name="common_ok">OK</string>
@@ -1543,8 +1543,8 @@
     <string name="welcome_promise_eyebrow">Our promise</string>
     <string name="welcome_promise_title">Yours, and</string>
     <string name="welcome_promise_accent">only yours.</string>
-    <string name="welcome_promise_body">Artefact is free and open source, for everyone.</string>
-    <string name="welcome_promise_1">No ads, ever</string>
+    <string name="welcome_promise_body">PDFora is free to use, with optional ads supporting development.</string>
+    <string name="welcome_promise_1">Free to use</string>
     <string name="welcome_promise_2">No account to make</string>
     <string name="welcome_promise_3">Your files never leave your phone</string>
     <string name="settings_show_welcome">Show the welcome again</string>
@@ -1552,8 +1552,8 @@
     <!-- Quick Preview: a file another app opens, shown in a floating card over that app -->
     <string name="preview_title">Quick Preview</string>
     <string name="preview_close">Close</string>
-    <string name="preview_expand">Open in Artefact</string>
-    <string name="preview_open_in_app">Open in Artefact</string>
+    <string name="preview_expand">Open in PDFora</string>
+    <string name="preview_open_in_app">Open in PDFora</string>
     <string name="preview_open">Open</string>
     <string name="preview_edit">Edit</string>
     <string name="preview_edit_picture">Edit the picture</string>
