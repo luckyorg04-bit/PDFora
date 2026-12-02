@@ -1,0 +1,63 @@
+name: Import Artefact source (retry)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-source-v2.yml"
+
+permissions:
+  contents: write
+  workflows: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PDFora repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Clone upstream source
+        run: |
+          git clone --depth 1 --recurse-submodules https://github.com/crl33/artefact.git /tmp/artefact
+          git -C /tmp/artefact lfs pull || true
+
+      - name: Copy and brand source
+        run: |
+          mkdir -p /tmp/pdfora-workflow
+          cp .github/workflows/import-source-v2.yml /tmp/pdfora-workflow/import-source-v2.yml
+          rsync -a --delete --exclude='.git' --exclude='.github/workflows/import-source-v2.yml' /tmp/artefact/ ./
+          mkdir -p .github/workflows
+          cp /tmp/pdfora-workflow/import-source-v2.yml .github/workflows/import-source-v2.yml
+          cp README.md UPSTREAM_README.md
+          cat > README.md <<'EOF'
+          # PDFora
+
+          Ghost Group's Android document workspace, based on the open-source Artefact project.
+
+          - App name: PDFora
+          - Planned Android application ID: `com.ghostgroup.pdfora`
+          - Planned monetization: Google AdMob (not yet integrated)
+          - Document handling: on-device by default; no upload without user action.
+
+          ## Source and licenses
+          Upstream: https://github.com/crl33/artefact
+          The original project README is preserved in [UPSTREAM_README.md](UPSTREAM_README.md). Upstream MIT/Apache license files, NOTICE, attribution manifests and third-party notices are retained. Keep all required notices in derivative distributions.
+
+          ## Build requirements
+          See [UPSTREAM_README.md](UPSTREAM_README.md). The upstream project requires JDK 17+, Android SDK 36, the pinned NDK and Rust/cargo-ndk toolchain.
+
+          ## Current status
+          Source import completed; application ID, visual assets, network permission, consent and AdMob integration still require implementation and validation. Do not treat this repository as release-ready.
+          EOF
+
+      - name: Commit and push imported source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import Artefact source as PDFora base"
+          git push origin HEAD:main
