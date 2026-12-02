@@ -1,0 +1,68 @@
+name: Import Artefact source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-source.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PDFora repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Clone upstream source
+        run: |
+          git clone --depth 1 --recurse-submodules https://github.com/crl33/artefact.git /tmp/artefact
+          if git -C /tmp/artefact lfs version >/dev/null 2>&1; then
+            git -C /tmp/artefact lfs pull
+          fi
+
+      - name: Copy source while preserving importer workflow
+        run: |
+          mkdir -p /tmp/pdfora-workflow
+          cp .github/workflows/import-source.yml /tmp/pdfora-workflow/import-source.yml
+          rsync -a --delete --exclude='.git' --exclude='.github/workflows/import-source.yml' /tmp/artefact/ ./
+          mkdir -p .github/workflows
+          cp /tmp/pdfora-workflow/import-source.yml .github/workflows/import-source.yml
+          if [ -f README.md ]; then cp README.md UPSTREAM_README.md; fi
+          cat > README.md <<'EOF'
+          # PDFora
+
+          PDFora is the Ghost Group-branded Android document workspace based on the open-source Artefact project.
+
+          ## Project status
+          This repository is the source-import and rebranding workspace. The first milestone is to reproduce the upstream Android build before changing application identity, UI assets, network permissions, consent and AdMob integration.
+
+          ## Planned application identity
+          - App name: PDFora
+          - Android application ID: com.ghostgroup.pdfora
+          - Monetization: Google AdMob (to be integrated after build and policy review)
+          - Document processing: on-device by default; no document uploads without explicit user action.
+
+          ## Upstream source and notices
+          Upstream project: https://github.com/crl33/artefact
+          The upstream README is preserved as [UPSTREAM_README.md](UPSTREAM_README.md). Original MIT/Apache license files, NOTICE, attribution records and third-party notices are retained. Do not remove or alter required upstream and dependency notices.
+
+          ## Build
+          See [UPSTREAM_README.md](UPSTREAM_README.md) for the upstream build requirements and commands. The project requires Android Studio/JDK 17+, Android SDK 36, the pinned Android NDK and Rust/cargo-ndk toolchain.
+
+          ## Rebranding policy
+          PDFora branding must not remove upstream copyright notices or imply ownership of third-party components. AdMob, privacy disclosures and consent must be implemented and tested before production release.
+          EOF
+
+      - name: Commit imported source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import Artefact source as PDFora base"
+          git push origin HEAD:main
