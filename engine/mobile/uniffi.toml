@@ -1,4 +1,4 @@
-# UniFFI bindings of the `artefact` library (libartefact.so).
+# UniFFI bindings for the PDFora Android app (native library remains libartefact.so).
 
 [bindings.kotlin]
 package_name = "com.ghostgroup.pdfora.core"
