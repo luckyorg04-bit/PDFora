@@ -45,6 +45,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ghostgroup.pdfora.ads.BannerPlacement
+import com.ghostgroup.pdfora.ads.PdforaBannerAd
 import com.ghostgroup.pdfora.R
 import com.ghostgroup.pdfora.ui.AppViewModel
 import com.ghostgroup.pdfora.ui.glass.pressable
@@ -112,6 +114,9 @@ fun ToolsScreen(vm: AppViewModel) {
             LazyRow(Modifier.chipRowFade(),contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(Categories, key = { it.first }) { (k, label) -> com.ghostgroup.pdfora.ui.home.DeskChip(stringResource(label), k == cat) { cat = k } }
             }
+        }
+        item(key = "pdfora-tools-banner") {
+            PdforaBannerAd(BannerPlacement.TOOLS)
         }
         item(key = "bento") {
             val measurer = rememberTextMeasurer()
