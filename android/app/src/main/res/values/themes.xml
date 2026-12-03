@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- PDFora's dark brand field, so nothing flashes before the first frame -->
-    <color name="window_background">#FF172033</color>
-    <!-- the adaptive icon's dark brand field -->
-    <color name="ic_launcher_background">#FF172033</color>
+    <!-- PDFora red brand field -->
+    <color name="window_background">#FF79000A</color>
+    <color name="ic_launcher_background">#FFE50914</color>
 
     <style name="Theme.Artefact" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/window_background</item>
@@ -14,10 +13,6 @@
         <item name="android:windowSplashScreenIconBackgroundColor">@color/ic_launcher_background</item>
     </style>
 
-    <!--
-      Quick Preview: a floating window over the app that opened the file. Translucent, so that app
-      stays drawn behind it; no dim of the system's (the preview draws its own scrim and animates it).
-    -->
     <style name="Theme.Artefact.Preview" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>

@@ -1,6 +1,11 @@
 name: PDFora Play release bundle
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - "engine/**"
   workflow_dispatch:
 
 permissions:
