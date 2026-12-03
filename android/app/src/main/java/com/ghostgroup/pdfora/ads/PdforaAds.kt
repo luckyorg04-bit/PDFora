@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import com.ghostgroup.pdfora.BuildConfig
 import com.google.android.libraries.ads.mobile.sdk.MobileAds
 import com.google.android.libraries.ads.mobile.sdk.banner.AdSize
 import com.google.android.libraries.ads.mobile.sdk.banner.AdView
@@ -34,9 +35,6 @@ import java.util.concurrent.atomic.AtomicBoolean
  * Replace both IDs with the values created for PDFora in AdMob before production release.
  */
 object PdforaAds {
-    const val APP_ID = "ca-app-pub-3940256099942544~3347511713"
-    const val HOME_BANNER_ID = "/21775744923/example/adaptive-banner"
-
     val canRequestAds = mutableStateOf(false)
     val privacyOptionsRequired = mutableStateOf(false)
     private val initializationStarted = AtomicBoolean(false)
@@ -80,7 +78,7 @@ object PdforaAds {
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             MobileAds.initialize(
                 activity.applicationContext,
-                InitializationConfig.Builder(APP_ID).build(),
+                InitializationConfig.Builder(BuildConfig.ADMOB_APP_ID).build(),
             ) {
                 canRequestAds.value = true
             }
@@ -106,7 +104,7 @@ fun PdforaBannerAd() {
     )
 
     LaunchedEffect(adView, adSize) {
-        val request = BannerAdRequest.Builder(PdforaAds.HOME_BANNER_ID, adSize).build()
+        val request = BannerAdRequest.Builder(BuildConfig.ADMOB_BANNER_ID, adSize).build()
         adView.loadAd(
             request,
             object : AdLoadCallback<BannerAd> {
