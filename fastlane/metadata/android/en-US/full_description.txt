@@ -1,23 +1,30 @@
-Artefact puts your PDFs, notes, to-do lists, photos and voice notes on one beautiful desk. It is free and open source, has no ads and no accounts, and nothing ever leaves your phone.
+PDFora brings PDF tools, Office documents, scanning, notes, lists and voice memos together in one Android workspace. Documents are processed on your device; PDFora does not upload your files to its own server. Ads help support the app.
 
-One desk for everything
-* PDFs, notes, to-do lists, photos and voice notes side by side as cards
-* Tick list items right on their card, play voice notes in place
-* Filter by kind, pin what matters
+PDF tools
+* Read PDFs with smooth scrolling, page thumbnails, bookmarks, night mode, reading mode and in-document search
+* Highlight, underline, strike through, draw, add text and voice comments
+* Fill forms and sign with a drawn, typed or certificate-based digital ID
+* Edit PDF text and images, organize, rotate, crop, extract, merge, split, compress and password-protect pages and files
+* Create PDFs from photos, scans and text; export documents and pages
 
-Real PDF tools
-* Read: continuous or single page, Reading Mode, Night Mode, find, bookmarks, read aloud
-* Comment: highlight, underline, strike through, draw, text and voice comments
-* Fill and sign: form fields, Fill & Sign, digital IDs with live validation
-* Edit text and pictures, organise, crop, compress, combine, protect with a password
-* Export to Word, Excel, PowerPoint or images; scan paper and recognise its text
+Office documents
+* Open and edit Word documents with paragraph formatting
+* View and edit Excel workbooks, cells, formulas and formatting
+* View PowerPoint presentations, present slides and export to PDF
+* Work with common image and text formats
+
+Notes and workspace
+* Keep notes, checklists, shopping lists, photos and voice memos together
+* Pin important items and filter the desk by content type
+* Read voice notes and record comments when needed
 
 Quick Preview
-* "Open with Artefact" from a chat or a file manager shows the PDF in a floating card over that app. Pull it up for the full viewer, close it to be right back where you were.
+* Open supported files from chats, email and file managers in a floating preview
+* Expand into the full PDFora viewer or return to the app you came from
 
-Notes and voice
-* Light Markdown notes with photos, to-do lists, voice notes recorded from the desk
+Privacy and advertising
+* PDF and Office processing stays on your device
+* No PDFora account is required
+* Google ads are shown in the app; consent and privacy choices are handled through Google's UMP SDK when required
 
-Liquid glass and expressive motion, in English, Arabic, German, Spanish, French, Italian, Portuguese and Russian.
-
-Artefact is the next version of ClearPDF. Artefact is not affiliated with or endorsed by Adobe. Acrobat is a trademark of Adobe Inc.
+PDFora is not affiliated with or endorsed by Adobe. Acrobat is a trademark of Adobe Inc.
