@@ -220,6 +220,9 @@ fun HomeScreen(vm: AppViewModel, desk: DeskState) {
             item(key = "chips", span = StaggeredGridItemSpan.FullLine) {
                 FilterChips(filter) { filter = it }
             }
+            item(key = "pdfora-banner-ad", span = StaggeredGridItemSpan.FullLine) {
+                PdforaBannerAd()
+            }
             itemsIndexed(items, key = { _, it -> it.key }) { i, item ->
                 val m = Modifier.fillMaxWidth().riseIn(i, active = intro).onGloballyPositioned { actionsAnchor = it.boundsInWindow() }
                 when (item) {
@@ -257,9 +260,6 @@ fun HomeScreen(vm: AppViewModel, desk: DeskState) {
             }
             if (items.isEmpty()) {
                 item(key = "empty-$filter", span = StaggeredGridItemSpan.FullLine) { DeskEmpty(vm, filter, desk) }
-            }
-            item(key = "pdfora-banner-ad", span = StaggeredGridItemSpan.FullLine) {
-                PdforaBannerAd()
             }
         }
     }
