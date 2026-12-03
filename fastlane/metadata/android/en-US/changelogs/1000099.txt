@@ -1,0 +1,1 @@
+PDFora initial release. Updated app branding, on-device document workspace and consent-managed test advertising integration.
