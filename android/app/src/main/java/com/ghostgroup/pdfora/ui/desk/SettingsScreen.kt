@@ -89,7 +89,7 @@ import com.ghostgroup.pdfora.ui.utils.AppLocale
 import java.util.Locale
 
 /** Artefact's repository: help, issues and source. */
-const val CLEARPDF_REPO = "https://github.com/Chethan616/ClearPDF"
+const val PDFORA_REPO = "https://github.com/luckyorg04-bit/PDFora"
 
 /** Settings, and its Licences page. */
 @Composable
@@ -189,8 +189,8 @@ private fun SettingsRoot(vm: AppViewModel, openLicences: () -> Unit, openGlass: 
         item(key = "aboutpanel") {
             Panel {
                 SettingRow(LucideIcons.Compass, Candy.Sky, stringResource(R.string.settings_show_welcome), { vm.showWelcomeAgain() }, first = true)
-                SettingRow(LucideIcons.MessageSquare, Candy.Tomato, stringResource(R.string.home_report_problem), { leaving = "$CLEARPDF_REPO/issues" }, chevron = true)
-                SettingRow(LucideIcons.CodeXml, Candy.Grape, stringResource(R.string.home_source_code), { uri.openUri(CLEARPDF_REPO) }, chevron = true)
+                SettingRow(LucideIcons.MessageSquare, Candy.Tomato, stringResource(R.string.home_report_problem), { leaving = "$PDFORA_REPO/issues" }, chevron = true)
+                SettingRow(LucideIcons.CodeXml, Candy.Grape, stringResource(R.string.home_source_code), { uri.openUri(PDFORA_REPO) }, chevron = true)
                 SettingRow(LucideIcons.ScrollText, Candy.Mint, stringResource(R.string.licences_row), openLicences, chevron = true)
                 if (PdforaAds.privacyOptionsRequired.value) {
                     SettingRow(
@@ -351,7 +351,7 @@ private fun AppFooter(vm: AppViewModel) {
             .pointerInput(version) { detectTapGestures(onLongPress = { clipboard.setText(AnnotatedString(version)); vm.tell(copied) }) },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Image(painterResource(R.drawable.artefact_logo), null, Modifier.size(44.dp))
+        Image(painterResource(R.drawable.pdfora_mark), null, Modifier.size(44.dp))
         Spacer(Modifier.height(8.dp))
         Text(stringResource(R.string.app_name), style = ClearType.BodyStrong, color = c.ink)
         Text(version, style = ClearType.Caption, color = c.inkSoft)
