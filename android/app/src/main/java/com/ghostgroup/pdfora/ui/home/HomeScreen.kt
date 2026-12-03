@@ -67,6 +67,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ghostgroup.pdfora.R
+import com.ghostgroup.pdfora.ads.PdforaBannerAd
 import com.ghostgroup.pdfora.notes.Note
 import com.ghostgroup.pdfora.notes.NoteKind
 import com.ghostgroup.pdfora.ui.AppViewModel
@@ -256,6 +257,9 @@ fun HomeScreen(vm: AppViewModel, desk: DeskState) {
             }
             if (items.isEmpty()) {
                 item(key = "empty-$filter", span = StaggeredGridItemSpan.FullLine) { DeskEmpty(vm, filter, desk) }
+            }
+            item(key = "pdfora-banner-ad", span = StaggeredGridItemSpan.FullLine) {
+                PdforaBannerAd()
             }
         }
     }
