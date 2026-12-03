@@ -1,4 +1,4 @@
-O Artefact junta os seus PDF, notas, listas de tarefas, fotos e notas de voz numa secretária bonita. É gratuito e de código aberto, sem anúncios nem contas, e nada sai do seu telemóvel.
+O PDFora reúne PDF, notas, listas de tarefas, fotografias e notas de voz num espaço digital. Os documentos são processados no seu dispositivo. A aplicação apresenta anúncios para apoiar o desenvolvimento; não é necessária uma conta.
 
 Uma secretária para tudo
 * PDF, notas, listas, fotos e notas de voz lado a lado, como cartões
@@ -10,6 +10,7 @@ Ferramentas de PDF a sério
 * Exporte para Word, Excel, PowerPoint ou imagens; digitalize papel e reconheça o texto
 
 Pré-visualização rápida
-* «Abrir com o Artefact» numa conversa ou num gestor de ficheiros mostra o PDF num cartão flutuante por cima dessa app.
+* «Abrir com o PDFora» numa conversa ou num gestor de ficheiros mostra o PDF num cartão flutuante por cima dessa app.
 
-O Artefact é a nova versão do ClearPDF. Não está associado à Adobe; Acrobat é uma marca da Adobe Inc.
+O PDFora não está associado à Adobe; Acrobat é uma marca da Adobe Inc.
+
