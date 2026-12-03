@@ -1,31 +1,48 @@
-# Privacy Policy
+# PDFora Privacy Policy
 
-**Effective date:** November 7, 2026
+**Effective date:** December 3, 2026
 
-**Developer:** Chethan ("we", "us", "our") — contact: chethankrishna2022@gmail.com
+**Developer:** PDFora, a product of Ghost Group of Industries  
+**Privacy contact:** lucky.org04@gmail.com
 
-Artefact (previously ClearPDF) is a document, notes and photo app that works entirely on your phone.
+PDFora is an Android document workspace. PDF and Office document processing, notes, scans, edits and exports are performed locally on the device. PDFora does not operate an account system or a document-upload server.
 
-## What Artefact collects
+## Information processed on the device
 
-Nothing. Artefact has no account system, no advertising, no analytics and no crash reporting. We do not run a server that receives your files, your notes, your recordings, your photos or anything about how you use the app.
+PDFora accesses files that a user opens or folders the user explicitly selects. Working copies, notes, voice comments, signatures and preferences are stored in the app's local storage. Voice recording uses the microphone only when the user starts a voice comment. PDFora does not send document contents, notes, recordings, signatures or photos to a PDFora server.
+
+## Advertising and consent
+
+PDFora integrates Google's Mobile Ads Next-Gen SDK and Google User Messaging Platform (UMP) to display ads. The SDK may process information such as IP address, device and advertising identifiers, app and ad interactions, diagnostics, and approximate location inferred from network information, as described in Google's policies. This processing is controlled by Google and its advertising partners.
+
+PDFora requests updated consent information at app launch, displays a consent form when one is required by the configured Google privacy messages, and checks whether ads may be requested before loading a banner. When Google requires a privacy-options entry point, PDFora exposes it in Settings.
+
+The repository currently contains Google's official test App ID and test banner unit ID for development. These must be replaced with PDFora's own AdMob IDs and the publisher's privacy messages must be configured before production advertising is enabled.
+
+Google privacy information:
+- [Google Privacy Policy](https://policies.google.com/privacy)
+- [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites)
 
 ## Network access
 
-Artefact does not request Android's `INTERNET` permission, so it cannot reach the network. Every document (PDF, Word, Excel, PowerPoint), note, list, voice memo and photo is opened, edited and saved on your device by the app's own engine. Text recognition (OCR) runs on your device with models bundled in the app.
+The app uses internet access for advertising, consent messages and related SDK operations. Document processing remains on-device. PDFora does not upload documents to a PDFora-operated cloud service.
 
-## Files and permissions
+## Permissions
 
-Artefact reads only the files you open or the folders you choose to list, and keeps working copies in its own private storage so it can save your changes. The microphone is used only while you record a voice memo, and the camera only while you scan or take a photo. Files you share or print are handed to the app you choose through Android.
+PDFora uses Android's document picker and folder picker so the user chooses which files and folders the app can access. The microphone is used for voice comments. Network permissions support the advertising and consent SDKs. The app does not request broad storage access.
 
 ## Children
 
-Artefact collects no personal data from anyone, including children.
+PDFora is a general-purpose productivity app and is not designed specifically for children. Advertising and consent settings must be configured in the publisher's AdMob account for the app's actual audience and applicable jurisdictions.
+
+## Your choices
+
+Users can manage privacy choices through the in-app Settings entry when Google UMP indicates that a privacy-options form is required. Device-level controls can also be used to reset the app's local data or limit advertising identifiers.
 
 ## Changes
 
-If a future version changes any of this, we will update this page and its effective date, and say so in the release notes.
+This policy will be updated when the app's data practices change. The effective date above identifies the latest revision.
 
 ## Contact
 
-Questions or a privacy concern: chethankrishna2022@gmail.com. For a security vulnerability, use the private reporting path in [SECURITY.md](SECURITY.md) instead of a public issue.
+Privacy questions and requests: **lucky.org04@gmail.com**.
