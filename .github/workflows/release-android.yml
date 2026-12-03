@@ -1,0 +1,64 @@
+name: PDFora Play release bundle
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bundle-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PDFORA_ADMOB_APP_ID: ${{ secrets.PDFORA_ADMOB_APP_ID }}
+      PDFORA_ADMOB_BANNER_ID: ${{ secrets.PDFORA_ADMOB_BANNER_ID }}
+      CLEARPDF_UPLOAD_KEYSTORE_BASE64: ${{ secrets.CLEARPDF_UPLOAD_KEYSTORE_BASE64 }}
+      CLEARPDF_UPLOAD_STORE_PASSWORD: ${{ secrets.CLEARPDF_UPLOAD_STORE_PASSWORD }}
+      CLEARPDF_UPLOAD_KEY_ALIAS: ${{ secrets.CLEARPDF_UPLOAD_KEY_ALIAS }}
+      CLEARPDF_UPLOAD_KEY_PASSWORD: ${{ secrets.CLEARPDF_UPLOAD_KEY_PASSWORD }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate release credentials
+        run: |
+          for name in PDFORA_ADMOB_APP_ID PDFORA_ADMOB_BANNER_ID CLEARPDF_UPLOAD_KEYSTORE_BASE64 CLEARPDF_UPLOAD_STORE_PASSWORD CLEARPDF_UPLOAD_KEY_ALIAS CLEARPDF_UPLOAD_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing required repository secret: $name"
+              exit 1
+            fi
+          done
+          echo "$CLEARPDF_UPLOAD_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/pdfora-upload.jks"
+          echo "CLEARPDF_UPLOAD_STORE_FILE=$RUNNER_TEMP/pdfora-upload.jks" >> "$GITHUB_ENV"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android platform and NDK
+        run: |
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager --channel=3 --install "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" "ndk;29.0.14206865"
+
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install 1.99.0 --profile minimal --target aarch64-linux-android
+          rustup default 1.99.0
+          cargo install cargo-ndk --locked
+
+      - name: Build signed Play AAB
+        working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon bundleRelease -Partefact.abis=arm64-v8a
+
+      - name: Upload Play AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: PDFora-play-release-aab
+          path: android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
