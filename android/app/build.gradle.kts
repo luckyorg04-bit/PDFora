@@ -380,5 +380,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.exifinterface)
     implementation(libs.jna) { artifact { type = "aar" } }
+    implementation(libs.ads.next.gen)
+    implementation(libs.ump)
     testImplementation(libs.junit)
 }
