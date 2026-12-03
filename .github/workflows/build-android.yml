@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - "engine/mobile/uniffi.toml"
+      - "android/**"
+      - "engine/**"
   workflow_dispatch:
 
 concurrency:
