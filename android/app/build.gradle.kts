@@ -61,20 +61,32 @@ val releaseKeystore: File? = signingValue("storeFile", "CLEARPDF_UPLOAD_STORE_FI
     ?.let { File(it).takeIf(File::isAbsolute) ?: File(repoDir, it) }
 val unsignedRelease: Boolean = providers.gradleProperty("artefact.unsigned").orNull == "true"
 
-// Safe test IDs are used for debug builds. A release build must receive the publisher's real IDs.
-val admobAppId = providers.environmentVariable("PDFORA_ADMOB_APP_ID")
-    .orElse("ca-app-pub-3940256099942544~3347511713").get()
-val admobBannerUnitId = providers.environmentVariable("PDFORA_ADMOB_BANNER_ID")
-    .orElse("/21775744923/example/adaptive-banner").get()
+// Official Google test IDs are used only for debug builds. Release requires all seven PDFora units.
+val testAdmobAppId = "ca-app-pub-3940256099942544~3347511713"
+val testBannerId = "/21775744923/example/adaptive-banner"
+val admobAppId = providers.environmentVariable("PDFORA_ADMOB_APP_ID").orElse(testAdmobAppId).get()
+val admobHomeBannerId = providers.environmentVariable("PDFORA_ADMOB_HOME_BANNER_ID").orElse(testBannerId).get()
+val admobToolsBannerId = providers.environmentVariable("PDFORA_ADMOB_TOOLS_BANNER_ID").orElse(testBannerId).get()
+val admobEditorBannerId = providers.environmentVariable("PDFORA_ADMOB_EDITOR_BANNER_ID").orElse(testBannerId).get()
+val admobResultBannerId = providers.environmentVariable("PDFORA_ADMOB_RESULT_BANNER_ID").orElse(testBannerId).get()
+val admobInterstitialId = providers.environmentVariable("PDFORA_ADMOB_INTERSTITIAL_ID").orElse("ca-app-pub-3940256099942544/1033173712").get()
+val admobInterstitial2Id = providers.environmentVariable("PDFORA_ADMOB_INTERSTITIAL_2_ID").orElse("ca-app-pub-3940256099942544/1033173712").get()
+val admobRewardedId = providers.environmentVariable("PDFORA_ADMOB_REWARDED_ID").orElse("ca-app-pub-3940256099942544/5224354917").get()
 val releaseRequested = gradle.startParameter.taskNames.any {
     it.contains("Release", ignoreCase = true) || it.contains("Bundle", ignoreCase = true)
 }
-if (releaseRequested && (
-        admobAppId == "ca-app-pub-3940256099942544~3347511713" ||
-        admobBannerUnitId == "/21775744923/example/adaptive-banner"
-    )
+if (releaseRequested && listOf(
+        admobAppId == testAdmobAppId,
+        admobHomeBannerId == testBannerId,
+        admobToolsBannerId == testBannerId,
+        admobEditorBannerId == testBannerId,
+        admobResultBannerId == testBannerId,
+        admobInterstitialId == "ca-app-pub-3940256099942544/1033173712",
+        admobInterstitial2Id == "ca-app-pub-3940256099942544/1033173712",
+        admobRewardedId == "ca-app-pub-3940256099942544/5224354917",
+    ).any { it }
 ) {
-    throw GradleException("Set PDFORA_ADMOB_APP_ID and PDFORA_ADMOB_BANNER_ID to PDFora's real AdMob IDs before building a release.")
+    throw GradleException("Set PDFora's real AdMob App ID and all seven Ad Unit IDs before building a release.")
 }
 
 /** rustup's `cargo` (Android Studio may not see rustup's PATH), else `cargo` from PATH; `CARGO` overrides. */
@@ -269,7 +281,13 @@ android {
         ndk { abiFilters.addAll(rustAbis) }
         manifestPlaceholders["ADMOB_APP_ID"] = admobAppId
         buildConfigField("String", "ADMOB_APP_ID", "\"$admobAppId\"")
-        buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerUnitId\"")
+        buildConfigField("String", "ADMOB_HOME_BANNER_ID", "\"$admobHomeBannerId\"")
+        buildConfigField("String", "ADMOB_TOOLS_BANNER_ID", "\"$admobToolsBannerId\"")
+        buildConfigField("String", "ADMOB_EDITOR_BANNER_ID", "\"$admobEditorBannerId\"")
+        buildConfigField("String", "ADMOB_RESULT_BANNER_ID", "\"$admobResultBannerId\"")
+        buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitialId\"")
+        buildConfigField("String", "ADMOB_INTERSTITIAL_2_ID", "\"$admobInterstitial2Id\"")
+        buildConfigField("String", "ADMOB_REWARDED_ID", "\"$admobRewardedId\"")
     }
 
     signingConfigs {
