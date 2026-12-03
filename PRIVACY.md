@@ -17,7 +17,7 @@ PDFora integrates Google's Mobile Ads Next-Gen SDK and Google User Messaging Pla
 
 PDFora requests updated consent information at app launch, displays a consent form when one is required by the configured Google privacy messages, and checks whether ads may be requested before loading a banner. When Google requires a privacy-options entry point, PDFora exposes it in Settings.
 
-The repository currently contains Google's official test App ID and test banner unit ID for development. These must be replaced with PDFora's own AdMob IDs and the publisher's privacy messages must be configured before production advertising is enabled.
+The repository currently contains Google's official test App ID and test banner unit ID for development. Debug builds use these test IDs by default. Production builds require PDFORA_ADMOB_APP_ID and PDFORA_ADMOB_BANNER_ID to be set to PDFora's own AdMob IDs; the publisher's privacy messages must also be configured before production advertising is enabled.
 
 Google privacy information:
 - [Google Privacy Policy](https://policies.google.com/privacy)
