@@ -42,6 +42,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Artefact">
 
+        <!-- Google test App ID. Replace with the PDFora App ID from AdMob before production. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-3940256099942544~3347511713" />
+
         <activity
             android:name=".widget.WidgetPickActivity"
             android:exported="true"
