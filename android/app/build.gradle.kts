@@ -61,6 +61,22 @@ val releaseKeystore: File? = signingValue("storeFile", "CLEARPDF_UPLOAD_STORE_FI
     ?.let { File(it).takeIf(File::isAbsolute) ?: File(repoDir, it) }
 val unsignedRelease: Boolean = providers.gradleProperty("artefact.unsigned").orNull == "true"
 
+// Safe test IDs are used for debug builds. A release build must receive the publisher's real IDs.
+val admobAppId = providers.environmentVariable("PDFORA_ADMOB_APP_ID")
+    .orElse("ca-app-pub-3940256099942544~3347511713").get()
+val admobBannerUnitId = providers.environmentVariable("PDFORA_ADMOB_BANNER_ID")
+    .orElse("/21775744923/example/adaptive-banner").get()
+val releaseRequested = gradle.startParameter.taskNames.any {
+    it.contains("Release", ignoreCase = true) || it.contains("Bundle", ignoreCase = true)
+}
+if (releaseRequested && (
+        admobAppId == "ca-app-pub-3940256099942544~3347511713" ||
+        admobBannerUnitId == "/21775744923/example/adaptive-banner"
+    )
+) {
+    throw GradleException("Set PDFORA_ADMOB_APP_ID and PDFORA_ADMOB_BANNER_ID to PDFora's real AdMob IDs before building a release.")
+}
+
 /** rustup's `cargo` (Android Studio may not see rustup's PATH), else `cargo` from PATH; `CARGO` overrides. */
 val cargoExecutable: String = run {
     val exe = if (System.getProperty("os.name").lowercase().startsWith("windows")) "cargo.exe" else "cargo"
@@ -251,6 +267,9 @@ android {
         versionCode = appVersionCode
         versionName = appVersion
         ndk { abiFilters.addAll(rustAbis) }
+        manifestPlaceholders["ADMOB_APP_ID"] = admobAppId
+        buildConfigField("String", "ADMOB_APP_ID", "\"$admobAppId\"")
+        buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerUnitId\"")
     }
 
     signingConfigs {
@@ -300,6 +319,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     // the languages in res/values-* go into the manifest, so Android 13+ offers them under
     // App languages in the system settings (res/resources.properties names the default)
