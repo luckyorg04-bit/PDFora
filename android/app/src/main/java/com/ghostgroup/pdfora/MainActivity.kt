@@ -24,6 +24,7 @@ import androidx.activity.viewModels
 import androidx.core.content.FileProvider
 import androidx.core.content.IntentCompat
 import androidx.lifecycle.lifecycleScope
+import com.ghostgroup.pdfora.ads.PdforaAds
 import com.ghostgroup.pdfora.engine.DocumentTypes
 import com.ghostgroup.pdfora.ui.ClearApp
 import com.ghostgroup.pdfora.ui.AppViewModel
@@ -96,6 +97,7 @@ class MainActivity : ComponentActivity() {
                 onPickSignatureImage = { launchSafely { pickSignature.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } },
             )
         }
+        if (savedInstanceState == null) PdforaAds.requestConsent(this)
         // the glass shaders compile one per idle moment, so the first glass on screen doesn't pay for it
         if (savedInstanceState == null) android.os.Looper.myQueue().addIdleHandler { com.kyant.backdrop.GlassShaderWarmup.next() }
     }
