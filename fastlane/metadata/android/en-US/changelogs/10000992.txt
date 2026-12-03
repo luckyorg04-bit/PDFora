@@ -1,0 +1,1 @@
+PDFora 1.0.0 initial release. Rebranded document workspace, adaptive banner test ads and consent management.
