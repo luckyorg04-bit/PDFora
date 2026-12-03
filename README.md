@@ -35,6 +35,19 @@ Upstream project: https://github.com/crl33/artefact
 
 The upstream README is preserved as UPSTREAM_README.md. Original MIT/Apache license files, NOTICE, attribution records and third-party notices are retained. Do not remove required upstream or dependency notices.
 
-## Release blockers
+## Signed Play release
 
-A verified successful Android build, real AdMob publisher IDs, a public privacy-policy URL, and a release upload keystore are required before a Play Store-ready AAB can be produced. Do not distribute a debug-signed APK as a production release.
+A manual GitHub Actions workflow, PDFora Play release bundle, builds and uploads a signed arm64 AAB. Before running it, add these repository Actions secrets:
+
+- PDFORA_ADMOB_APP_ID
+- PDFORA_ADMOB_BANNER_ID
+- CLEARPDF_UPLOAD_KEYSTORE_BASE64 (base64-encoded Play upload keystore)
+- CLEARPDF_UPLOAD_STORE_PASSWORD
+- CLEARPDF_UPLOAD_KEY_ALIAS
+- CLEARPDF_UPLOAD_KEY_PASSWORD
+
+The release workflow refuses to run without these values, and Gradle refuses to build a release with Google's test ad IDs. Use the same upload key for future updates to this Play app.
+
+## Remaining Play Console setup
+
+A public HTTPS privacy-policy URL, Play Console Data safety answers, app screenshots and final store graphics must be supplied/verified in the publisher account. Do not distribute a debug-signed APK as a production release.
