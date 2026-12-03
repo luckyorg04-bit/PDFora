@@ -61,13 +61,13 @@ jobs:
           rustup default 1.99.0
           cargo install cargo-ndk --locked
 
-      - name: Build signed Play AAB
+      - name: Build signed Play APK and AAB
         working-directory: android
         run: |
           chmod +x ./gradlew
           ./gradlew --no-daemon bundleRelease assembleRelease -Partefact.abis=arm64-v8a
 
-      - name: Upload Play AAB
+      - name: Upload Play APK and AAB
         uses: actions/upload-artifact@v4
         with:
           name: PDFora-play-release-apk-aab
