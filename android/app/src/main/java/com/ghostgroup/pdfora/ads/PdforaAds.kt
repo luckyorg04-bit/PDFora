@@ -1,7 +1,6 @@
 package com.ghostgroup.pdfora.ads
 
 import android.app.Activity
-import android.content.Context
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.Composable
@@ -39,6 +38,7 @@ object PdforaAds {
     const val HOME_BANNER_ID = "/21775744923/example/adaptive-banner"
 
     val canRequestAds = mutableStateOf(false)
+    val privacyOptionsRequired = mutableStateOf(false)
     private val initializationStarted = AtomicBoolean(false)
 
     /** Refresh consent at app launch, show any configured privacy form, then initialize ads. */
@@ -50,14 +50,29 @@ object PdforaAds {
             parameters,
             {
                 UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) {
+                    updatePrivacyOptionsState(consent)
                     initializeIfAllowed(activity, consent)
                 }
             },
             {
                 // A prior valid consent may still allow ads when the update request is offline.
+                updatePrivacyOptionsState(consent)
                 initializeIfAllowed(activity, consent)
             },
         )
+    }
+
+    private fun updatePrivacyOptionsState(consent: ConsentInformation) {
+        privacyOptionsRequired.value =
+            consent.privacyOptionsRequirementStatus == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
+    }
+
+    fun showPrivacyOptions(activity: Activity) {
+        UserMessagingPlatform.showPrivacyOptionsForm(activity) {
+            val consent = UserMessagingPlatform.getConsentInformation(activity)
+            updatePrivacyOptionsState(consent)
+            initializeIfAllowed(activity, consent)
+        }
     }
 
     private fun initializeIfAllowed(activity: Activity, consent: ConsentInformation) {
