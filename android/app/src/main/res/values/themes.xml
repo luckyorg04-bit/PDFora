@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- the wallpaper's sky, so nothing flashes before the first frame -->
-    <color name="window_background">#FFA9BFE2</color>
-    <!-- the adaptive icon's field: the logo was drawn on white -->
+    <!-- PDFora's dark brand field, so nothing flashes before the first frame -->
+    <color name="window_background">#FF172033</color>
+    <!-- the adaptive icon's dark brand field -->
     <color name="ic_launcher_background">#FF172033</color>
 
     <style name="Theme.Artefact" parent="android:Theme.Material.Light.NoActionBar">
