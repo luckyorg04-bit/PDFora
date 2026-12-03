@@ -4,9 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "android/**"
-      - "engine/**"
-      - ".github/workflows/build-android.yml"
+      - "engine/mobile/uniffi.toml"
   workflow_dispatch:
 
 permissions:
