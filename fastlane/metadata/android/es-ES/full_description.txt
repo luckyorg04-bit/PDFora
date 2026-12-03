@@ -1,4 +1,4 @@
-Artefact reúne tus PDF, notas, listas de tareas, fotos y notas de voz en un escritorio precioso. Es gratis y de código abierto, sin anuncios ni cuentas, y nada sale de tu teléfono.
+PDFora reúne tus PDF, notas, listas de tareas, fotos y notas de voz en un escritorio digital. Los documentos se procesan en tu dispositivo. La app muestra anuncios para apoyar su desarrollo; no necesitas una cuenta.
 
 Un escritorio para todo
 * PDF, notas, listas, fotos y notas de voz uno al lado del otro, como tarjetas
@@ -10,6 +10,7 @@ Herramientas PDF de verdad
 * Exporta a Word, Excel, PowerPoint o imágenes; escanea papel y reconoce su texto
 
 Vista rápida
-* «Abrir con Artefact» desde un chat o un gestor de archivos muestra el PDF en una tarjeta flotante sobre esa app.
+* «Abrir con PDFora» desde un chat o un gestor de archivos muestra el PDF en una tarjeta flotante sobre esa app.
 
-Artefact es la nueva versión de ClearPDF. No está afiliado a Adobe; Acrobat es una marca de Adobe Inc.
+PDFora no está afiliado a Adobe; Acrobat es una marca de Adobe Inc.
+
