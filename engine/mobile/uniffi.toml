@@ -1,4 +1,4 @@
-# UniFFI bindings for the PDFora Android app (native library remains libartefact.so).
+# UniFFI bindings for the PDFora Android app (release build guard and AdMob IDs are configured in Gradle; native library remains libartefact.so).
 
 [bindings.kotlin]
 package_name = "com.ghostgroup.pdfora.core"
