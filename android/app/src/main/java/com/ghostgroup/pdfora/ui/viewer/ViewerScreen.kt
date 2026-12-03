@@ -75,6 +75,9 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.ghostgroup.pdfora.R
+import com.ghostgroup.pdfora.ads.BannerPlacement
+import com.ghostgroup.pdfora.ads.PdforaAds
+import com.ghostgroup.pdfora.ads.PdforaBannerAd
 import com.ghostgroup.pdfora.text
 import com.ghostgroup.pdfora.ui.AppViewModel
 import com.ghostgroup.pdfora.ui.HintToast
@@ -141,7 +144,12 @@ fun ViewerScreen(vm: AppViewModel, doc: OpenDocument) {
     val topPx = with(density) { TopBarHeight.toPx() }
     // the quick toolbar grows with a large font setting: the page area leaves room for that too
     var quickExtraPx by remember { mutableIntStateOf(0) }
-    val bottomPx = with(density) { if (ctl.tool == ViewerTool.None) QuickBarHeight.toPx() + quickExtraPx else BottomBarHeight.toPx() }
+    val adsAllowed by PdforaAds.canRequestAds
+    // Reserve a row for the adaptive banner above the viewer controls.
+    val bottomPx = with(density) {
+        (if (ctl.tool == ViewerTool.None) QuickBarHeight.toPx() + quickExtraPx else BottomBarHeight.toPx()) +
+            if (adsAllowed) 56.dp.toPx() else 0f
+    }
     // keyed on the document too: one opened over another (Create, Combine) has a fresh page view
     LaunchedEffect(doc, statusPx, navPx, ctl.tool, vm.readingMode, bottomPx) {
         // Keep the page viewport fixed while Find replaces the top bar. Releasing the bottom-bar
@@ -462,6 +470,7 @@ fun ViewerScreen(vm: AppViewModel, doc: OpenDocument) {
         // the Read Aloud player takes the bottom bar's place
         // while typing on the page, the bar (with its formatting) rides above the keyboard
         if (vm.readAloud == null && vm.fieldActions == null) Column(Modifier.fillMaxWidth().align(Alignment.BottomCenter).then(if (vm.editing != null || vm.wordEditing == doc) Modifier.imePadding() else Modifier)) {
+            if (adsAllowed && !vm.readingMode) PdforaBannerAd(BannerPlacement.EDITOR)
             vm.success?.let { SuccessBannerView(it, onClose = { vm.success = null }) }
             GlassBars(ctl.barsVisible && !ctl.searching && !vm.readingMode, fromTop = false) {
                 Column(barSides) {
