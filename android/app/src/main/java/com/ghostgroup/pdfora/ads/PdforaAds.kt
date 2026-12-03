@@ -34,6 +34,8 @@ import java.util.concurrent.atomic.AtomicBoolean
  * PDFora ships Google's official test IDs until its publisher account is connected.
  * Replace both IDs with the values created for PDFora in AdMob before production release.
  */
+enum class BannerPlacement { HOME, TOOLS, EDITOR, RESULT }
+
 object PdforaAds {
     val canRequestAds = mutableStateOf(false)
     val privacyOptionsRequired = mutableStateOf(false)
@@ -87,11 +89,17 @@ object PdforaAds {
 }
 
 @Composable
-fun PdforaBannerAd() {
+fun PdforaBannerAd(placement: BannerPlacement = BannerPlacement.HOME) {
     val context = LocalContext.current
     val canRequestAds by PdforaAds.canRequestAds
     if (!canRequestAds) return
 
+    val adUnitId = when (placement) {
+        BannerPlacement.HOME -> BuildConfig.ADMOB_HOME_BANNER_ID
+        BannerPlacement.TOOLS -> BuildConfig.ADMOB_TOOLS_BANNER_ID
+        BannerPlacement.EDITOR -> BuildConfig.ADMOB_EDITOR_BANNER_ID
+        BannerPlacement.RESULT -> BuildConfig.ADMOB_RESULT_BANNER_ID
+    }
     val adView = remember(context) { AdView(context) }
     val widthDp = remember(context) {
         (context.resources.displayMetrics.widthPixels / context.resources.displayMetrics.density).toInt()
@@ -104,7 +112,7 @@ fun PdforaBannerAd() {
     )
 
     LaunchedEffect(adView, adSize) {
-        val request = BannerAdRequest.Builder(BuildConfig.ADMOB_BANNER_ID, adSize).build()
+        val request = BannerAdRequest.Builder(adUnitId, adSize).build()
         adView.loadAd(
             request,
             object : AdLoadCallback<BannerAd> {
