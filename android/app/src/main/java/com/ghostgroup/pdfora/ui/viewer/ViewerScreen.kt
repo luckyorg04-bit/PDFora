@@ -470,7 +470,9 @@ fun ViewerScreen(vm: AppViewModel, doc: OpenDocument) {
         // the Read Aloud player takes the bottom bar's place
         // while typing on the page, the bar (with its formatting) rides above the keyboard
         if (vm.readAloud == null && vm.fieldActions == null) Column(Modifier.fillMaxWidth().align(Alignment.BottomCenter).then(if (vm.editing != null || vm.wordEditing == doc) Modifier.imePadding() else Modifier)) {
-            if (adsAllowed && !vm.readingMode) PdforaBannerAd(BannerPlacement.EDITOR)
+            if (adsAllowed && !vm.readingMode) {
+                PdforaBannerAd(if (vm.success != null) BannerPlacement.RESULT else BannerPlacement.EDITOR)
+            }
             vm.success?.let { SuccessBannerView(it, onClose = { vm.success = null }) }
             GlassBars(ctl.barsVisible && !ctl.searching && !vm.readingMode, fromTop = false) {
                 Column(barSides) {
