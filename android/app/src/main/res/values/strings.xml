@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Artefact's text, in US English.
+  PDFora's text, in US English.
 
-  To translate Artefact: copy this file to res/values-<language>/strings.xml (values-es for
+  To translate PDFora: copy this file to res/values-<language>/strings.xml (values-es for
   Spanish, values-pt-rBR for Brazilian Portuguese, values-zh-rCN for simplified Chinese) and
   translate the text between the tags. Keep each name, every placeholder (%1$s, %2$d: the
   number says which value goes there, so a translation may move them), escapes such as \' and
@@ -87,7 +87,7 @@
     <string name="home_no_recent_body">Files you open will appear here.</string>
     <string name="home_device_files_title">Files on your device</string>
     <!-- On this device, before any folder is added: the longer explanation -->
-    <string name="home_device_files_body_long">Choose folders to list PDFs from, such as Documents or a folder inside Download (Android doesn\'t let apps list the whole Download folder). Artefact sees only the folders you choose, and files you open from anywhere stay in Recent.</string>
+    <string name="home_device_files_body_long">Choose folders to list PDFs from, such as Documents or a folder inside Download (Android doesn\'t let apps list the whole Download folder). PDFora sees only the folders you choose, and files you open from anywhere stay in Recent.</string>
     <string name="home_no_pdfs_title">No PDFs in your folders</string>
     <string name="home_no_pdfs_body">PDFs in the folders you added will appear here.</string>
     <string name="home_add_folder">Add a folder</string>
@@ -196,7 +196,7 @@
 
     <!-- Settings -->
     <string name="home_report_problem">Report a problem or request a feature</string>
-    <string name="home_leaving_title">Leaving Artefact</string>
+    <string name="home_leaving_title">Leaving PDFora</string>
     <string name="home_continue">Continue</string>
     <string name="home_leaving_body">This opens a web page in your browser.</string>
 
@@ -216,7 +216,7 @@
     <string name="home_search_count">Show the number of search results</string>
     <string name="home_search_count_body">Find in a document shows which result you\'re on and how many there are, such as 3 of 12.</string>
 
-    <!-- Settings: About Artefact -->
+    <!-- Settings: About PDFora -->
     <!-- %1$s is the app's version, %2$s the engine's version -->
     <string name="home_version">Version %1$s (engine %2$s)</string>
     <string name="home_version_copied">Version copied</string>
@@ -225,7 +225,7 @@
     <string name="home_source_code">Source code</string>
     <string name="home_engine">PdfCraft engine</string>
     <!-- Keep the licence names (MIT, Apache-2.0) and the trademark notice -->
-    <string name="home_legal_notice">Artefact is built on the Rust engine of PdfCraft by storytold, and on PdfCraft for Android by the ArtCraft Team. MIT OR Apache-2.0. Artefact is not affiliated with Adobe; Acrobat is a trademark of Adobe Inc.</string>
+    <string name="home_legal_notice">PDFora is built on the Rust engine of PdfCraft by storytold, and on PdfCraft for Android by the ArtCraft Team. MIT OR Apache-2.0. PDFora is not affiliated with Adobe; Acrobat is a trademark of Adobe Inc.</string>
 
     <!-- Tool screens: Compress PDF -->
     <string name="tools_compress_action">Compress</string>
@@ -445,7 +445,7 @@
     <string name="viewer_copy_text">Copy text</string>
     <string name="viewer_translate">Translate</string>
     <string name="sheet_open_link">Open link</string>
-    <string name="msg_link_not_followed">This link goes to a file Artefact can\'t open from here</string>
+    <string name="msg_link_not_followed">This link goes to a file PDFora can\'t open from here</string>
     <!-- Translator note: accessibility labels of the two handles at the ends of selected text. -->
     <string name="viewer_selection_start">Selection start</string>
     <string name="viewer_selection_end">Selection end</string>
@@ -472,7 +472,7 @@
     <string name="settings_read_aloud_language">Read aloud language</string>
     <string name="settings_read_aloud_language_body">Choose the language used when reading documents aloud.</string>
     <string name="settings_language">App language</string>
-    <string name="settings_language_body">Choose the language used throughout Artefact.</string>
+    <string name="settings_language_body">Choose the language used throughout PDFora.</string>
     <string name="settings_language_system">System default (%1$s)</string>
     <string name="settings_open_in_night_mode">Always open PDFs and documents in night mode</string>
     <string name="settings_open_in_night_mode_body">Open each PDF and document with night mode enabled.</string>
@@ -503,7 +503,7 @@
 
     <!-- Voice comments: the microphone was refused before -->
     <string name="voice_mic_title">Use the microphone?</string>
-    <string name="voice_mic_rationale">Artefact needs the microphone to record voice comments. You can allow it in the app\'s settings.</string>
+    <string name="voice_mic_rationale">PDFora needs the microphone to record voice comments. You can allow it in the app\'s settings.</string>
     <string name="voice_open_settings">Open settings</string>
     <string name="voice_not_now">Not now</string>
 
@@ -587,7 +587,7 @@
     <string name="sign_remove_id_title">Remove digital ID?</string>
     <string name="sign_remove">Remove</string>
     <!-- Translator note: %1$s is the person's name on the digital ID -->
-    <string name="sign_remove_id_message">%1$s\'s digital ID is removed from Artefact. Documents already signed with it keep their signatures.</string>
+    <string name="sign_remove_id_message">%1$s\'s digital ID is removed from PDFora. Documents already signed with it keep their signatures.</string>
 
     <!-- Digital signatures: the password of a digital ID file being added -->
     <string name="sign_add">Add</string>
@@ -606,7 +606,7 @@
     <string name="sign_password_again">The password again</string>
     <string name="sign_password_short">The password needs at least 8 characters.</string>
     <string name="sign_password_mismatch">The passwords don\'t match.</string>
-    <string name="sign_password_note">Artefact doesn\'t keep the password and can\'t recover it: you type it each time you sign.</string>
+    <string name="sign_password_note">PDFora doesn\'t keep the password and can\'t recover it: you type it each time you sign.</string>
 
     <!-- Digital signatures: tapping an empty signature field -->
     <string name="sign_add_your_signature">Add your signature</string>
@@ -990,11 +990,11 @@
     <!-- Messages: notices at the bottom of the screen, progress, errors -->
     <!-- ================================================================== -->
     <!-- Messages: opening documents -->
-    <string name="msg_engine_not_started">Artefact couldn\'t start.</string>
+    <string name="msg_engine_not_started">PDFora couldn\'t start.</string>
     <string name="msg_file_moved">This file has been moved or deleted.</string>
-    <string name="msg_opened_own_copy">Opened Artefact\'s copy. To change the original, open it again from the app it\'s in.</string>
+    <string name="msg_opened_own_copy">Opened PDFora\'s copy. To change the original, open it again from the app it\'s in.</string>
     <!-- "Open file" is the name of the button on Home that picks a file. -->
-    <string name="msg_file_access_lost">Artefact can\'t open this file any more. Open it again from the app it\'s in, or with Open file.</string>
+    <string name="msg_file_access_lost">PDFora can\'t open this file any more. Open it again from the app it\'s in, or with Open file.</string>
 
     <!-- Messages: undo and redo. %1$s is the name of the edit, as the engine gives it (for example "Add comment"). -->
     <string name="msg_undone">%1$s undone</string>
@@ -1181,7 +1181,7 @@
     <!-- %1$s is the name of the person the digital ID belongs to. -->
     <string name="msg_id_added">Added %1$s\'s digital ID</string>
     <!-- %1$s is the reason the file was refused. -->
-    <string name="msg_id_unusable">Artefact can\'t use this file as a digital ID: %1$s</string>
+    <string name="msg_id_unusable">PDFora can\'t use this file as a digital ID: %1$s</string>
     <string name="msg_busy_creating_id">Creating your digital ID…</string>
     <string name="msg_id_created">Digital ID created</string>
     <string name="msg_busy_signing">Signing…</string>
@@ -1213,7 +1213,7 @@
 
     <!-- Messages: forms -->
     <string name="msg_form_cleared">Form cleared</string>
-    <string name="msg_button_submit">This button sends the form online, which Artefact doesn\'t do.</string>
+    <string name="msg_button_submit">This button sends the form online, which PDFora doesn\'t do.</string>
     <!-- Words remembered from form fields, offered while typing. -->
     <string name="msg_suggestions_cleared">Suggestions cleared</string>
 
@@ -1236,10 +1236,10 @@
     <string name="msg_busy_exporting_images">Exporting images…</string>
     <!-- %1$d is the page being exported, %2$d how many pages there are. -->
     <string name="msg_busy_exporting_page">Exporting page %1$d of %2$d…</string>
-    <!-- Pictures/Artefact is a folder on the phone: keep it as it is. -->
+    <!-- Pictures/PDFora is a folder on the phone: keep it as it is. -->
     <plurals name="msg_images_saved">
-        <item quantity="one">%1$d image saved to Pictures/Artefact</item>
-        <item quantity="other">%1$d images saved to Pictures/Artefact</item>
+        <item quantity="one">%1$d image saved to Pictures/PDFora</item>
+        <item quantity="other">%1$d images saved to Pictures/PDFora</item>
     </plurals>
     <string name="msg_busy_creating_pdf">Creating PDF…</string>
     <!-- Create PDF takes at most this many files at once. -->
@@ -1311,7 +1311,7 @@
     <!-- Translator note: notification button that stops reading aloud -->
     <string name="service_action_stop">Stop</string>
 
-    <!-- Artefact's own screens (the desk, files, tools, settings) -->
+    <!-- PDFora's own screens (the desk, files, tools, settings) -->
     <string name="desk_page_of">Page %1$d of %2$d</string>
     <string name="desk_photos_to_pdf">Photos to PDF</string>
     <string name="dock_create">Create</string>
@@ -1390,9 +1390,9 @@
     <string name="settings_forms">Forms</string>
     <string name="settings_about">About</string>
     <string name="settings_credits_title">Built with friends</string>
-    <string name="settings_credits_body">Artefact is built on open source: storytold\'s PdfCraft, WordCraft, DeckCraft, GridCraft and LightCraft engines, PdfCraft for Android by the ArtCraft Team, and Kyant0\'s liquid glass.</string>
+    <string name="settings_credits_body">PDFora is built on open source: storytold\'s PdfCraft, WordCraft, DeckCraft, GridCraft and LightCraft engines, PdfCraft for Android by the ArtCraft Team, and Kyant0\'s liquid glass.</string>
     <string name="licences_row">Built with open source</string>
-    <string name="licences_intro">Artefact stands on these open-source works. Tap one for its licence; the arrow opens its source.</string>
+    <string name="licences_intro">PDFora stands on these open-source works. Tap one for its licence; the arrow opens its source.</string>
     <string name="licences_engines">Document engines</string>
     <string name="licences_interface">Interface</string>
     <string name="licences_type">Typefaces</string>
@@ -1407,7 +1407,7 @@
     <string name="licences_role_sheets">Spreadsheets and their formulas</string>
     <string name="licences_role_photos">Develops and edits your pictures</string>
     <string name="licences_role_ocr">Recognises text in scans</string>
-    <string name="licences_role_app">The Android app Artefact grew from</string>
+    <string name="licences_role_app">The Android app PDFora grew from</string>
     <string name="licences_role_glass">The liquid glass</string>
     <string name="licences_role_tracker">The squash and stretch of glass thumbs</string>
     <string name="licences_role_toolkit">The interface toolkit</string>
@@ -1431,7 +1431,7 @@
     <string name="desk_filter_pdfs">PDFs</string>
     <string name="desk_filter_images">Images</string>
     <string name="desk_filter_audio">Audio</string>
-    <string name="desk_title_all">Your Artefacts</string>
+    <string name="desk_title_all">Your documents</string>
     <string name="desk_title_notes">Your Notes</string>
     <string name="desk_title_todo">To-Do Lists</string>
     <string name="desk_title_pdfs">Your PDFs</string>
