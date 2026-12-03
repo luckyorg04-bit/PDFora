@@ -282,6 +282,7 @@ android {
         manifestPlaceholders["ADMOB_APP_ID"] = admobAppId
         buildConfigField("String", "ADMOB_APP_ID", "\"$admobAppId\"")
         buildConfigField("String", "ADMOB_HOME_BANNER_ID", "\"$admobHomeBannerId\"")
+        buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobHomeBannerId\"") // backward-compatible alias
         buildConfigField("String", "ADMOB_TOOLS_BANNER_ID", "\"$admobToolsBannerId\"")
         buildConfigField("String", "ADMOB_EDITOR_BANNER_ID", "\"$admobEditorBannerId\"")
         buildConfigField("String", "ADMOB_RESULT_BANNER_ID", "\"$admobResultBannerId\"")
