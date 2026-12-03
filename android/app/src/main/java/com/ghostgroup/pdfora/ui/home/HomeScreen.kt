@@ -272,7 +272,7 @@ private fun DeskHeader(vm: AppViewModel) {
     var anchor by remember { mutableStateOf(Rect.Zero) }
     Row(Modifier.fillMaxWidth().padding(start = 6.dp, top = 14.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Image(
-            painterResource(R.drawable.artefact_mark), stringResource(R.string.app_name),
+            painterResource(R.drawable.pdfora_mark), stringResource(R.string.app_name),
             colorFilter = ColorFilter.tint(c.hero),
             modifier = Modifier.height(50.dp).width(56.dp),
         )
