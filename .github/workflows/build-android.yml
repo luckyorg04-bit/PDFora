@@ -7,6 +7,10 @@ on:
       - "engine/mobile/uniffi.toml"
   workflow_dispatch:
 
+concurrency:
+  group: pdfora-debug-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
