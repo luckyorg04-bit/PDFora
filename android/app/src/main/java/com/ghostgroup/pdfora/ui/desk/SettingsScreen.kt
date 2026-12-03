@@ -60,6 +60,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ghostgroup.pdfora.R
+import com.ghostgroup.pdfora.ads.PdforaAds
 import com.ghostgroup.pdfora.ui.AppViewModel
 import com.ghostgroup.pdfora.ui.LucideIcons
 import androidx.compose.animation.AnimatedContent
@@ -191,6 +192,13 @@ private fun SettingsRoot(vm: AppViewModel, openLicences: () -> Unit, openGlass: 
                 SettingRow(LucideIcons.MessageSquare, Candy.Tomato, stringResource(R.string.home_report_problem), { leaving = "$CLEARPDF_REPO/issues" }, chevron = true)
                 SettingRow(LucideIcons.CodeXml, Candy.Grape, stringResource(R.string.home_source_code), { uri.openUri(CLEARPDF_REPO) }, chevron = true)
                 SettingRow(LucideIcons.ScrollText, Candy.Mint, stringResource(R.string.licences_row), openLicences, chevron = true)
+                if (PdforaAds.privacyOptionsRequired.value) {
+                    SettingRow(
+                        LucideIcons.ShieldCheck, Candy.Mint, stringResource(R.string.settings_privacy_options),
+                        { (context as? android.app.Activity)?.let(PdforaAds::showPrivacyOptions) },
+                        chevron = true,
+                    )
+                }
             }
         }
         item(key = "credits") { AppFooter(vm) }
