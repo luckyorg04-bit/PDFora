@@ -406,6 +406,8 @@ tasks.configureEach {
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
+    // Activity Result APIs require AndroidX Fragment 1.3.0 or newer; pin a current stable version for release lint.
+    implementation("androidx.fragment:fragment-ktx:1.8.9")
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(platform(libs.androidx.compose.bom))
