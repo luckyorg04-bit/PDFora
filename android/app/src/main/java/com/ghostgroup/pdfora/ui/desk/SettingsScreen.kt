@@ -195,6 +195,10 @@ private fun SettingsRoot(vm: AppViewModel, openLicences: () -> Unit, openGlass: 
                     { vm.showWelcomeAgain() },
                     first = true,
                 )
+                SettingRow(
+                    LucideIcons.Play, Candy.Mint, stringResource(R.string.settings_rewarded_ads),
+                    { (context as? android.app.Activity)?.let(PdforaAds::showRewarded) },
+                )
             }
         }
 
