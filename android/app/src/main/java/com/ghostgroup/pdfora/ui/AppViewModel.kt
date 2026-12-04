@@ -99,6 +99,8 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
     var deskStill by mutableStateOf(true)
 
     val messages = Channel<Message>(Channel.BUFFERED)
+    /** Successful operation events consumed by MainActivity; ad display never blocks file work. */
+    val postSaveAdRequests = Channel<Unit>(Channel.CONFLATED)
 
     /** How many bytes of page images to keep: an eighth of the app's heap, between 32 and 192 MB. */
     private val imageBudget: Int = run {
@@ -379,6 +381,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
     suspend fun save(doc: OpenDocument, quiet: Boolean = false): Boolean {
         val eng = engine ?: return false
         if (!doc.info.dirty && !doc.notWrittenBack) return true
+        val hadChanges = doc.info.dirty || doc.notWrittenBack
         return try {
             // an office document is saved by its own engine, in its own format, into the working copy
             if (doc.info.dirty) {
@@ -397,6 +400,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
                 if (target.canonicalPath != doc.file.canonicalPath) withContext(Dispatchers.IO) { doc.file.copyTo(target, overwrite = true) }
             }
             doc.notWrittenBack = false
+            if (hadChanges) postSaveAdRequests.trySend(Unit)
             true
         } catch (e: Exception) {
             doc.writable = false
@@ -704,6 +708,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
                 withContext(Dispatchers.IO) { files.writeBack(doc.file, target) }
                 refresh(doc)
                 tell(text(R.string.msg_saved_copy))
+                postSaveAdRequests.trySend(Unit)
                 then?.invoke()
             } catch (e: Exception) {
                 tell(e.userMessage)
@@ -2194,6 +2199,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
             busy = message
             try {
                 block(eng)
+                postSaveAdRequests.trySend(Unit)
             } catch (e: Exception) {
                 tell(e.userMessage)
             } finally {
