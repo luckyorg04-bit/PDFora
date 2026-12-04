@@ -188,10 +188,20 @@ private fun SettingsRoot(vm: AppViewModel, openLicences: () -> Unit, openGlass: 
         item(key = "about") { Section(stringResource(R.string.settings_about)) }
         item(key = "aboutpanel") {
             Panel {
-                SettingRow(LucideIcons.Compass, Candy.Sky, stringResource(R.string.settings_show_welcome), { vm.showWelcomeAgain() }, first = true)
-                SettingRow(LucideIcons.MessageSquare, Candy.Tomato, stringResource(R.string.home_report_problem), { leaving = "$PDFORA_REPO/issues" }, chevron = true)
-                SettingRow(LucideIcons.CodeXml, Candy.Grape, stringResource(R.string.home_source_code), { uri.openUri(PDFORA_REPO) }, chevron = true)
-                SettingRow(LucideIcons.ScrollText, Candy.Mint, stringResource(R.string.licences_row), openLicences, chevron = true)
+                SettingRow(
+                    LucideIcons.Compass,
+                    Candy.Sky,
+                    stringResource(R.string.settings_show_welcome),
+                    { vm.showWelcomeAgain() },
+                    first = true,
+                )
+            }
+        }
+
+        item(key = "legal") { Section(stringResource(R.string.settings_legal)) }
+        item(key = "legalpanel") {
+            Panel {
+                SettingRow(LucideIcons.ScrollText, Candy.Mint, stringResource(R.string.licences_row), openLicences, first = true, chevron = true)
                 if (PdforaAds.privacyOptionsRequired.value) {
                     SettingRow(
                         LucideIcons.ShieldCheck, Candy.Mint, stringResource(R.string.settings_privacy_options),
@@ -356,9 +366,9 @@ private fun AppFooter(vm: AppViewModel) {
         Text(stringResource(R.string.app_name), style = ClearType.BodyStrong, color = c.ink)
         Text(version, style = ClearType.Caption, color = c.inkSoft)
         Spacer(Modifier.height(14.dp))
-        Text(stringResource(R.string.settings_credits_body), style = ClearType.Caption, color = c.inkSoft, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-        Spacer(Modifier.height(8.dp))
-        Text(stringResource(R.string.home_legal_notice), style = ClearType.Caption, color = c.inkFaint, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Text(stringResource(R.string.settings_publisher), style = ClearType.BodyStrong, color = c.inkSoft, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Spacer(Modifier.height(4.dp))
+        Text(stringResource(R.string.settings_support_email), style = ClearType.Caption, color = c.inkFaint, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
 }
 
