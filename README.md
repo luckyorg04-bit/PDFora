@@ -51,3 +51,9 @@ The release workflow refuses to run without these values, and Gradle refuses to 
 ## Remaining Play Console setup
 
 A public HTTPS privacy-policy URL, Play Console Data safety answers, app screenshots and final store graphics must be supplied/verified in the publisher account. Do not distribute a debug-signed APK as a production release.
+
+
+## Legal documents
+
+- [PDFora Privacy Policy](https://github.com/luckyorg04-bit/PDFora/blob/main/PRIVACY.md)
+- [PDFora Terms and Conditions](https://github.com/luckyorg04-bit/PDFora/blob/main/TERMS.md)
