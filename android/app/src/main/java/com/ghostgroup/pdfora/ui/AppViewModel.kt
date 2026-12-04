@@ -264,6 +264,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
                 recents.touch(RecentFile(uri.toString(), info.name, System.currentTimeMillis(), info.pages.size, file.length(), recent?.lastPage ?: 0))
             }
             refreshRecents()
+            postSaveAdRequests.trySend(Unit)
         } catch (e: MobileException.NeedsPassword) {
             passwordRequest = PasswordRequest(uri, file, wrong = false)
         } catch (e: MobileException.WrongPassword) {
