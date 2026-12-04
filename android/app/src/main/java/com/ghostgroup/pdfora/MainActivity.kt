@@ -105,6 +105,13 @@ class MainActivity : ComponentActivity() {
     /** The view model's requests that need the activity: other apps, pickers, the camera, printing. */
     private fun collectRequests() {
         lifecycleScope.launch { for (i in vm.intents) launchSafely { startActivity(i) } }
+        lifecycleScope.launch {
+            for (ignored in vm.postSaveAdRequests) {
+                if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+                    PdforaAds.showPostSaveInterstitial(this@MainActivity)
+                }
+            }
+        }
         // a document another app opened was closed: back to that app, not Home (#47)
         lifecycleScope.launch { for (u in vm.leave) finish() }
         lifecycleScope.launch { for ((file, name) in vm.prints) print(file, name) }
