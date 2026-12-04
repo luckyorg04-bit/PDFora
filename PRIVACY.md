@@ -1,48 +1,93 @@
 # PDFora Privacy Policy
 
-**Effective date:** December 3, 2026
-
-**Developer:** PDFora, a product of Ghost Group of Industries  
+**Effective date:** 4 December 2026  
+**App:** PDFora for Android  
+**Developer:** Ghost Group of Industries  
 **Privacy contact:** lucky.org04@gmail.com
 
-PDFora is an Android document workspace. PDF and Office document processing, notes, scans, edits and exports are performed locally on the device. PDFora does not operate an account system or a document-upload server.
+PDFora is a document reader, editor and productivity app. This policy explains what information is handled by the app, why it is handled, and when it may be shared with third parties.
 
-## Information processed on the device
+## 1. Information and files you choose to use
 
-PDFora accesses files that a user opens or folders the user explicitly selects. Working copies, notes, voice comments, signatures and preferences are stored in the app's local storage. Voice recording uses the microphone only when the user starts a voice comment. PDFora does not send document contents, notes, recordings, signatures or photos to a PDFora server.
+When you open a document, select images, choose a folder, create notes, add a signature, or export a file, PDFora processes the content you select. Document processing and editing are performed locally on your Android device. PDFora does not upload the contents of your PDFs, Office documents, images, notes, signatures, or voice comments to a server operated by the developer.
 
-## Advertising and consent
+Files, working copies, preferences and related app data may be stored in the app's private storage or in a location you explicitly choose through Android's document and media pickers. Your selected files remain subject to Android's file access permissions and the storage location you choose.
 
-PDFora integrates Google's Mobile Ads Next-Gen SDK and Google User Messaging Platform (UMP) to display ads. The SDK may process information such as IP address, device and advertising identifiers, app and ad interactions, diagnostics, and approximate location inferred from network information, as described in Google's policies. This processing is controlled by Google and its advertising partners.
+## 2. Microphone and voice comments
 
-PDFora requests updated consent information at app launch, displays a consent form when one is required by the configured Google privacy messages, and checks whether ads may be requested before loading a banner. When Google requires a privacy-options entry point, PDFora exposes it in Settings.
+PDFora may request microphone permission when you choose to record a voice comment. Audio is recorded only after you initiate that feature. The recording is used for the document/comment workflow and is stored locally with app data or the document location you choose. PDFora does not send voice recordings to the developer's servers.
 
-The repository currently contains Google's official test App ID and test banner unit ID for development. Debug builds use these test IDs by default. Production builds require PDFORA_ADMOB_APP_ID and PDFORA_ADMOB_BANNER_ID to be set to PDFora's own AdMob IDs; the publisher's privacy messages must also be configured before production advertising is enabled.
+You can deny or revoke microphone permission in Android settings. The voice-recording feature will then be unavailable.
 
-Google privacy information:
+## 3. Advertising, device data and consent
+
+PDFora uses Google Mobile Ads and Google's User Messaging Platform (UMP) to request and display advertisements and manage applicable privacy choices.
+
+When ads are requested, Google and its advertising/measurement partners may collect or receive information such as:
+- IP address and network-related information, which may be used to estimate general location;
+- device information, including device identifiers and advertising ID where available and permitted;
+- app interactions, ad views, clicks and diagnostics;
+- information about ad performance, fraud prevention and consent status.
+
+This information may be used to deliver, measure and improve ads, limit repeated ads, prevent invalid activity, comply with legal obligations and manage consent. Depending on your location, settings and consent choices, advertising may be personalised or non-personalised.
+
+Google may share information with its advertising, measurement, security and service-provider partners as described in Google's policies. PDFora's developer does not receive or control all information independently collected by Google through its SDKs.
+
+Google policies:
 - [Google Privacy Policy](https://policies.google.com/privacy)
-- [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites)
+- [How Google uses information from apps and sites that use its services](https://policies.google.com/technologies/partner-sites)
 
-## Network access
+## 4. Sharing and recipients
 
-The app uses internet access for advertising, consent messages and related SDK operations. Document processing remains on-device. PDFora does not upload documents to a PDFora-operated cloud service.
+The developer does not sell your documents, notes, recordings or personal information. PDFora does not provide document contents to the developer or upload them to a developer-operated document server.
 
-## Permissions
+Information collected through the advertising and consent SDKs may be processed by Google and its relevant advertising, analytics, fraud-prevention and service-provider partners for the purposes described above. Those parties process information under their own terms and privacy policies.
 
-PDFora uses Android's document picker and folder picker so the user chooses which files and folders the app can access. The microphone is used for voice comments. Network permissions support the advertising and consent SDKs. The app does not request broad storage access.
+If you use Android's share, print, backup or file-provider features, information is transferred to the app, service, account or destination you choose. That transfer is controlled by your device and your selection.
 
-## Children
+## 5. Permissions and network access
 
-PDFora is a general-purpose productivity app and is not designed specifically for children. Advertising and consent settings must be configured in the publisher's AdMob account for the app's actual audience and applicable jurisdictions.
+- **Internet and network state:** used for Google advertising, consent messages and related SDK communication.
+- **Microphone:** used only when you initiate voice-comment recording.
+- **Android document, folder and media pickers:** used to let you select the files, folders, images or audio you want PDFora to access.
+- **Camera:** PDFora invokes Android's camera app for scan or note-photo workflows; the app does not request general camera access for continuous camera use.
 
-## Your choices
+PDFora does not request broad access to all device storage for its normal document workflows.
 
-Users can manage privacy choices through the in-app Settings entry when Google UMP indicates that a privacy-options form is required. Device-level controls can also be used to reset the app's local data or limit advertising identifiers.
+## 6. Data retention and deletion
 
-## Changes
+Documents and other working data stored locally remain on your device until you delete them, remove the app, or otherwise clear the relevant storage. Files saved outside the app (for example, in Downloads or another folder you selected) are not automatically deleted when you uninstall PDFora; manage those files through your device's file manager.
 
-This policy will be updated when the app's data practices change. The effective date above identifies the latest revision.
+Google's retention and deletion practices for information collected through its advertising and consent services are described in Google's privacy documentation and account/device controls.
 
-## Contact
+## 7. Children's privacy
 
-Privacy questions and requests: **lucky.org04@gmail.com**.
+PDFora is a general-purpose productivity application and is not specifically designed for children. The publisher must configure the app's audience and advertising settings accurately in Google Play and AdMob. If the app's target audience changes, this policy and the app's data practices will be reviewed and updated.
+
+## 8. Security
+
+PDFora uses Android's application sandbox and platform file-selection mechanisms to handle local app data. No method of electronic storage or transmission is completely secure. Users should protect their devices and use appropriate security controls for sensitive documents.
+
+## 9. Your choices
+
+You can:
+- choose which documents, folders and media to open with Android's pickers;
+- deny or revoke microphone permission in Android settings;
+- manage advertising ID and ad personalisation through Android and Google settings;
+- use the privacy-options form presented by Google's UMP SDK when it is required for your location or consent status.
+
+## 10. Changes to this policy
+
+This policy may be updated when PDFora's features, SDKs, legal requirements or data practices change. The effective date at the top indicates the latest revision. Material changes will be reflected on this page.
+
+## 11. Contact
+
+For questions or privacy requests concerning PDFora, contact:
+
+**Ghost Group of Industries**  
+Email: [lucky.org04@gmail.com](mailto:lucky.org04@gmail.com)
+
+---
+
+Third-party services referenced in this policy:
+- Google Mobile Ads / Google User Messaging Platform: [Google Privacy Policy](https://policies.google.com/privacy)
