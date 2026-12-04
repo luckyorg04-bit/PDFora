@@ -217,6 +217,9 @@
     <string name="home_search_count_body">Find in a document shows which result you\'re on and how many there are, such as 3 of 12.</string>
 
     <!-- Settings: About PDFora -->
+    <string name="settings_legal">Legal</string>
+    <string name="settings_publisher">Published by Ghost Group of Industries</string>
+    <string name="settings_support_email">Support: lucky.org04@gmail.com</string>
     <!-- %1$s is the app's version, %2$s the engine's version -->
     <string name="home_version">Version %1$s (engine %2$s)</string>
     <string name="home_version_copied">Version copied</string>
