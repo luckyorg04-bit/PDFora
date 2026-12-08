@@ -109,13 +109,11 @@ fun SettingsScreen(vm: AppViewModel) {
         label = "settingsPage",
     ) { p ->
         when (p) {
-            "licences" -> LicencesPage { page = "root" }
             "glass" -> GlassMotionPage { page = "root" }
             "read-aloud-language" -> ReadAloudLanguagePage { page = "root" }
             "app-language" -> AppLanguagePage { page = "root" }
             else -> SettingsRoot(
                 vm,
-                openLicences = { page = "licences" },
                 openGlass = { page = "glass" },
                 openReadAloudLanguage = { page = "read-aloud-language" },
                 openAppLanguage = { page = "app-language" },
@@ -125,7 +123,7 @@ fun SettingsScreen(vm: AppViewModel) {
 }
 
 @Composable
-private fun SettingsRoot(vm: AppViewModel, openLicences: () -> Unit, openGlass: () -> Unit, openReadAloudLanguage: () -> Unit, openAppLanguage: () -> Unit) {
+private fun SettingsRoot(vm: AppViewModel, openGlass: () -> Unit, openReadAloudLanguage: () -> Unit, openAppLanguage: () -> Unit) {
     val c = clear
     val context = LocalContext.current
     val nightModeDefault = remember(vm.prefsChanged) { vm.savedNightMode }
@@ -199,22 +197,15 @@ private fun SettingsRoot(vm: AppViewModel, openLicences: () -> Unit, openGlass: 
                     LucideIcons.Play, Candy.Mint, stringResource(R.string.settings_rewarded_ads),
                     { (context as? android.app.Activity)?.let(PdforaAds::showRewarded) },
                 )
-            }
-        }
-
-        item(key = "legal") { Section(stringResource(R.string.settings_legal)) }
-        item(key = "legalpanel") {
-            Panel {
-                SettingRow(LucideIcons.ScrollText, Candy.Mint, stringResource(R.string.licences_row), openLicences, first = true, chevron = true)
                 if (PdforaAds.privacyOptionsRequired.value) {
                     SettingRow(
                         LucideIcons.ShieldCheck, Candy.Mint, stringResource(R.string.settings_privacy_options),
                         { (context as? android.app.Activity)?.let(PdforaAds::showPrivacyOptions) },
-                        chevron = true,
                     )
                 }
             }
         }
+
         item(key = "credits") { AppFooter(vm) }
         item { Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars)) }
     }
