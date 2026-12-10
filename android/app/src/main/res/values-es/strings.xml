@@ -333,16 +333,6 @@
     <string name="root_password_body">%1$s está protegido. Escribe la contraseña para abrir el documento.</string>
 
     <!-- Open-source licences: the parts that are not names -->
-    <string name="root_licence_pdfcraft">PdfCraft (motor y app)</string>
-    <string name="root_licence_pdfcraft_terms">MIT OR Apache-2.0, por storytold y colaboradores</string>
-    <string name="root_licence_lucide">Iconos Lucide</string>
-    <string name="root_licence_dancing_script">Tipografía Dancing Script (firmas con el nombre escrito)</string>
-    <string name="root_licence_foxit">Fuentes de Foxit (para los PDF que no incrustan sus fuentes estándar)</string>
-    <string name="root_licence_cmaps">Recursos CMap de Adobe (para leer PDF en chino, japonés y coreano)</string>
-    <string name="root_licence_ocrs">Modelos de reconocimiento de texto (ocrs)</string>
-    <string name="root_licence_ocrs_terms">CC-BY-SA-4.0, Robert Knight; entrenados con HierText</string>
-    <string name="root_licence_rust">hayro, lopdf, boa y el resto de dependencias Rust del motor</string>
-    <string name="root_licence_rust_terms">MIT, Apache-2.0 y licencias compatibles; ver NOTICE en el código fuente</string>
 
     <!-- Shared controls -->
     <!-- Accessibility label of the area behind a bottom sheet -->
@@ -1358,11 +1348,6 @@
     <string name="tools_create_action">Crear PDF</string>
     <string name="tools_text_name">Nombre (opcional)</string>
     <string name="tools_text_hint">Escribe o pega el texto aquí</string>
-    <string name="root_licence_wordcraft">WordCraft (motor de Word)</string>
-    <string name="root_licence_deckcraft">DeckCraft (motor de diapositivas)</string>
-    <string name="root_licence_gridcraft">GridCraft (motor de hojas de cálculo)</string>
-    <string name="root_licence_lightcraft">LightCraft (motor de fotos)</string>
-    <string name="root_licence_wordcraft_terms">MIT O Apache-2.0, de storytold y colaboradores</string>
     <string name="viewer_translate">Traducir</string>
     <string name="sheet_open_link">Abrir enlace</string>
     <string name="msg_link_not_followed">Este enlace lleva a un archivo que PDFora no puede abrir desde aquí</string>
@@ -1517,36 +1502,6 @@
     <string name="gm_curve_ease">Entrada y salida suaves</string>
     <string name="gm_curve_linear">Lineal</string>
     <string name="gm_reset">Restablecer valores predeterminados</string>
-    <string name="licences_engines">Motores de documentos</string>
-    <string name="licences_interface">Interfaz</string>
-    <string name="licences_type">Tipografías</string>
-    <string name="licences_art">Iconos e ilustraciones</string>
-    <string name="licences_data">Datos</string>
-    <string name="licences_platform">Plataforma</string>
-    <string name="licences_source">Código fuente de %1$s</string>
-    <string name="licences_text_at_source">El texto completo de la licencia está con su código fuente.</string>
-    <string name="licences_role_pdf">Lee, dibuja, edita, firma y guarda PDF</string>
-    <string name="licences_role_word">Documentos de Word, Markdown y texto</string>
-    <string name="licences_role_slides">Las presentaciones y la proyección</string>
-    <string name="licences_role_sheets">Las hojas de cálculo y sus fórmulas</string>
-    <string name="licences_role_photos">Revela y edita tus imágenes</string>
-    <string name="licences_role_ocr">Reconoce el texto de los escaneos</string>
-    <string name="licences_role_app">La app de Android de la que nació PDFora</string>
-    <string name="licences_role_glass">El cristal líquido</string>
-    <string name="licences_role_tracker">El aplastar y estirar de los controles de cristal</string>
-    <string name="licences_role_toolkit">El kit de interfaz</string>
-    <string name="licences_role_bridge">Une la app con sus motores</string>
-    <string name="licences_role_ui_font">La tipografía de la interfaz</string>
-    <string name="licences_role_titles">Los títulos del escritorio</string>
-    <string name="licences_role_lists">Los títulos de listas</string>
-    <string name="licences_role_signatures">Las firmas escritas</string>
-    <string name="licences_role_doc_fonts">Documentos en fuentes que el teléfono no tiene</string>
-    <string name="licences_role_slide_font">La fuente de reserva de las diapositivas</string>
-    <string name="licences_role_icons">Iconos</string>
-    <string name="licences_role_mascots">Las mascotas</string>
-    <string name="licences_role_pdf_fonts">Fuentes para PDF que no incluyen las suyas</string>
-    <string name="licences_role_cmaps">Texto chino, japonés y coreano en PDF</string>
-    <string name="licences_role_rust">El lenguaje y las bibliotecas de los motores</string>
     <string name="voice_import">Importar audio</string>
     <string name="mindmap_title">Mapa mental</string>
     <string name="mindmap_empty">Escribe la nota como un esquema: una idea por línea, con sangría bajo la idea a la que pertenece. Aquí se dibuja como un mapa.</string>
