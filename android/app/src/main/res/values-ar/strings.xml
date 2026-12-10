@@ -160,9 +160,6 @@
     <string name="home_search_count_body">يعرض البحث في المستند رقم النتيجة الحالية وعدد النتائج كلها، مثل 3 من 12.</string>
     <string name="home_version">الإصدار %1$s (المحرك %2$s)</string>
     <string name="home_version_copied">تم نسخ الإصدار</string>
-    <string name="home_licences">تراخيص المصادر المفتوحة</string>
-    <string name="home_source_code">الشيفرة المصدرية</string>
-    <string name="home_engine">محرك PdfCraft</string>
     <string name="tools_compress_action">ضغط</string>
     <string name="tools_compression_level">مستوى الضغط:</string>
     <string name="tools_compress_high">ضغط عالٍ</string>
@@ -761,7 +758,6 @@
     <string name="service_action_back">رجوع ١٥ ثانية</string>
     <string name="service_action_forward">تقديم ١٥ ثانية</string>
     <string name="service_action_stop">إيقاف</string>
-    <string name="home_legal_notice">بُني PDFora على محرك Rust الخاص بـ PdfCraft من storytold، وعلى PdfCraft لأندرويد من فريق ArtCraft. MIT OR Apache-2.0. لا يرتبط PDFora بشركة Adobe؛ وAcrobat علامة تجارية لشركة Adobe Inc.</string>
     <string name="sign_read_only_document">لا يمكن تغيير هذا المستند، لذا لا يمكن توقيعه.</string>
     <string name="desk_page_of">الصفحة %1$d من %2$d</string>
     <string name="desk_photos_to_pdf">صور إلى PDF</string>
@@ -801,8 +797,6 @@
     <string name="settings_reading">القراءة</string>
     <string name="settings_forms">النماذج</string>
     <string name="settings_about">حول</string>
-    <string name="settings_credits_title">صُنع مع الأصدقاء</string>
-    <string name="settings_credits_body">يعمل PDFora على محرك Rust الخاص بـ PdfCraft من storytold وعلى PdfCraft لأندرويد من فريق ArtCraft. زجاجه من مكتبة backdrop لـ Kyant0.</string>
     <string name="desk_filter_all">الكل</string>
     <string name="desk_filter_notes">الملاحظات</string>
     <string name="desk_filter_todo">المهام</string>
@@ -1165,8 +1159,6 @@
     <string name="gm_curve_ease">دخول وخروج سلس</string>
     <string name="gm_curve_linear">خطي</string>
     <string name="gm_reset">إعادة الضبط الافتراضي</string>
-    <string name="licences_row">مبني بالمصادر المفتوحة</string>
-    <string name="licences_intro">يقوم PDFora على هذه الأعمال مفتوحة المصدر. انقر على أحدها لترى ترخيصه؛ يفتح السهم شيفرته المصدرية.</string>
     <string name="licences_engines">محركات المستندات</string>
     <string name="licences_interface">الواجهة</string>
     <string name="licences_type">الخطوط</string>
