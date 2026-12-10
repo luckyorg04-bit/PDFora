@@ -204,9 +204,6 @@
     <string name="home_version">Version %1$s (Engine %2$s)</string>
     <string name="home_version_copied">Versionsnummer kopiert</string>
     <!-- Also the title of the licences screen -->
-    <string name="home_licences">Open-Source-Lizenzen</string>
-    <string name="home_source_code">Quellcode</string>
-    <string name="home_engine">PdfCraft-Engine</string>
     <!-- Keep the licence names (MIT, Apache-2.0) and the trademark notice -->
 
     <!-- Tool screens: Compress PDF -->
@@ -1127,7 +1124,6 @@
     <string name="service_action_forward">15 Sekunden vor</string>
     <!-- Translator note: notification button that stops reading aloud -->
     <string name="service_action_stop">Stopp</string>
-    <string name="home_legal_notice">PDFora basiert auf der Rust-Engine von PdfCraft von storytold und auf PdfCraft für Android vom ArtCraft-Team. MIT OR Apache-2.0. PDFora steht in keiner Verbindung zu Adobe; Acrobat ist eine Marke von Adobe Inc.</string>
     <string name="sign_read_only_document">Dieses Dokument kann nicht geändert und daher nicht signiert werden.</string>
     <string name="desk_page_of">Seite %1$d von %2$d</string>
     <string name="desk_photos_to_pdf">Fotos zu PDF</string>
@@ -1163,8 +1159,6 @@
     <string name="settings_reading">Lesen</string>
     <string name="settings_forms">Formulare</string>
     <string name="settings_about">Über</string>
-    <string name="settings_credits_title">Mit Freunden gebaut</string>
-    <string name="settings_credits_body">PDFora läuft auf der Rust-Engine von PdfCraft von storytold und auf PdfCraft für Android vom ArtCraft-Team. Das Glas stammt aus Kyant0s Backdrop-Bibliothek.</string>
     <string name="desk_filter_all">Alle</string>
     <string name="desk_filter_notes">Notizen</string>
     <string name="desk_filter_todo">To-do</string>
@@ -1515,8 +1509,6 @@
     <string name="gm_curve_ease">Weich ein und aus</string>
     <string name="gm_curve_linear">Linear</string>
     <string name="gm_reset">Auf Standard zurücksetzen</string>
-    <string name="licences_row">Mit Open Source gebaut</string>
-    <string name="licences_intro">PDFora steht auf diesen Open-Source-Werken. Tippe auf eines für seine Lizenz; der Pfeil öffnet seinen Quellcode.</string>
     <string name="licences_engines">Dokument-Engines</string>
     <string name="licences_interface">Oberfläche</string>
     <string name="licences_type">Schriften</string>
