@@ -204,9 +204,6 @@
     <string name="home_version">Version %1$s (moteur %2$s)</string>
     <string name="home_version_copied">Version copiée</string>
     <!-- Also the title of the licences screen -->
-    <string name="home_licences">Licences open source</string>
-    <string name="home_source_code">Code source</string>
-    <string name="home_engine">Moteur PdfCraft</string>
     <!-- Keep the licence names (MIT, Apache-2.0) and the trademark notice -->
 
     <!-- Tool screens: Compress PDF -->
@@ -1007,7 +1004,6 @@
     <string name="service_action_back">Reculer de 15 secondes</string>
     <string name="service_action_forward">Avancer de 15 secondes</string>
     <string name="service_action_stop">Arrêter</string>
-    <string name="home_legal_notice">PDFora repose sur le moteur Rust de PdfCraft par storytold et sur PdfCraft pour Android par l\'équipe ArtCraft. MIT OR Apache-2.0. PDFora n\'est pas affilié à Adobe ; Acrobat est une marque d\'Adobe Inc.</string>
     <string name="sign_read_only_document">Ce document ne peut pas être modifié, il ne peut donc pas être signé.</string>
     <string name="desk_page_of">Page %1$d sur %2$d</string>
     <string name="desk_photos_to_pdf">Photos en PDF</string>
@@ -1043,8 +1039,6 @@
     <string name="settings_reading">Lecture</string>
     <string name="settings_forms">Formulaires</string>
     <string name="settings_about">À propos</string>
-    <string name="settings_credits_title">Fait avec des amis</string>
-    <string name="settings_credits_body">PDFora fonctionne grâce au moteur Rust de PdfCraft par storytold et à PdfCraft pour Android par l\'équipe ArtCraft. Son verre vient de la bibliothèque backdrop de Kyant0.</string>
     <string name="desk_filter_all">Tout</string>
     <string name="desk_filter_notes">Notes</string>
     <string name="desk_filter_todo">À faire</string>
@@ -1127,7 +1121,7 @@
     <string name="welcome_promise_eyebrow">Notre promesse</string>
     <string name="welcome_promise_title">À vous, et</string>
     <string name="welcome_promise_accent">rien qu\'à vous.</string>
-    <string name="welcome_promise_body">PDFora est gratuit et open source, pour tout le monde.</string>
+    <string name="welcome_promise_body">PDFora est gratuit, avec des publicités facultatives qui soutiennent son développement.</string>
     <string name="welcome_promise_1">Jamais de publicité</string>
     <string name="welcome_promise_2">Aucun compte à créer</string>
     <string name="welcome_promise_3">Vos fichiers ne quittent jamais votre téléphone</string>
@@ -1395,8 +1389,6 @@
     <string name="gm_curve_ease">Entrée et sortie douces</string>
     <string name="gm_curve_linear">Linéaire</string>
     <string name="gm_reset">Rétablir les valeurs par défaut</string>
-    <string name="licences_row">Conçu avec l\'open source</string>
-    <string name="licences_intro">PDFora repose sur ces œuvres open source. Touchez-en une pour sa licence ; la flèche ouvre son code source.</string>
     <string name="licences_engines">Moteurs de documents</string>
     <string name="licences_interface">Interface</string>
     <string name="licences_type">Polices</string>
