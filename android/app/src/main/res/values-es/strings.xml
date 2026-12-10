@@ -211,9 +211,6 @@
     <string name="home_version">Versión %1$s (motor %2$s)</string>
     <string name="home_version_copied">Versión copiada</string>
     <!-- Also the title of the licences screen -->
-    <string name="home_licences">Licencias de código abierto</string>
-    <string name="home_source_code">Código fuente</string>
-    <string name="home_engine">Motor de PdfCraft</string>
     <!-- Keep the licence names (MIT, Apache-2.0) and the trademark notice -->
 
     <!-- Tool screens: Compress PDF -->
@@ -1135,7 +1132,6 @@
     <string name="service_action_forward">Avanzar 15 segundos</string>
     <!-- Translator note: notification button that stops reading aloud -->
     <string name="service_action_stop">Detener</string>
-    <string name="home_legal_notice">PDFora se basa en el motor Rust de PdfCraft de storytold y en PdfCraft para Android del equipo ArtCraft. MIT OR Apache-2.0. PDFora no está afiliado a Adobe; Acrobat es una marca de Adobe Inc.</string>
     <string name="sign_read_only_document">Este documento no se puede cambiar, así que no se puede firmar.</string>
     <string name="desk_page_of">Página %1$d de %2$d</string>
     <string name="desk_photos_to_pdf">Fotos a PDF</string>
@@ -1171,8 +1167,6 @@
     <string name="settings_reading">Lectura</string>
     <string name="settings_forms">Formularios</string>
     <string name="settings_about">Acerca de</string>
-    <string name="settings_credits_title">Hecho con amigos</string>
-    <string name="settings_credits_body">PDFora funciona con el motor Rust de PdfCraft de storytold y con PdfCraft para Android del equipo ArtCraft. Su cristal es la biblioteca backdrop de Kyant0.</string>
     <string name="desk_filter_all">Todo</string>
     <string name="desk_filter_notes">Notas</string>
     <string name="desk_filter_todo">Tareas</string>
@@ -1523,8 +1517,6 @@
     <string name="gm_curve_ease">Entrada y salida suaves</string>
     <string name="gm_curve_linear">Lineal</string>
     <string name="gm_reset">Restablecer valores predeterminados</string>
-    <string name="licences_row">Hecho con código abierto</string>
-    <string name="licences_intro">PDFora se apoya en estas obras de código abierto. Toca una para ver su licencia; la flecha abre su código fuente.</string>
     <string name="licences_engines">Motores de documentos</string>
     <string name="licences_interface">Interfaz</string>
     <string name="licences_type">Tipografías</string>
