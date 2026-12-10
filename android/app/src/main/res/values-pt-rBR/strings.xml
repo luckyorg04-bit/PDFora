@@ -143,9 +143,6 @@
     <string name="home_search_count_body">A opção Localizar no documento mostra o resultado atual e o total, como 3 de 12.</string>
     <string name="home_version">Versão %1$s (mecanismo %2$s)</string>
     <string name="home_version_copied">Versão copiada</string>
-    <string name="home_licences">Licenças de código aberto</string>
-    <string name="home_source_code">Código-fonte</string>
-    <string name="home_engine">Mecanismo do PdfCraft</string>
     <string name="tools_compress_action">Comprimir</string>
     <string name="tools_compression_level">Nível de compressão:</string>
     <string name="tools_compress_high">Alta compressão</string>
@@ -712,7 +709,6 @@
     <string name="service_action_back">Voltar 15 segundos</string>
     <string name="service_action_forward">Avançar 15 segundos</string>
     <string name="service_action_stop">Parar</string>
-    <string name="home_legal_notice">O PDFora é construído sobre o motor Rust do PdfCraft, da storytold, e sobre o PdfCraft para Android, da equipe ArtCraft. MIT OR Apache-2.0. O PDFora não é afiliado à Adobe; Acrobat é uma marca da Adobe Inc.</string>
     <string name="sign_read_only_document">Este documento não pode ser alterado, então não pode ser assinado.</string>
     <string name="desk_page_of">Página %1$d de %2$d</string>
     <string name="desk_photos_to_pdf">Fotos para PDF</string>
@@ -748,8 +744,6 @@
     <string name="settings_reading">Leitura</string>
     <string name="settings_forms">Formulários</string>
     <string name="settings_about">Sobre</string>
-    <string name="settings_credits_title">Feito com amigos</string>
-    <string name="settings_credits_body">O PDFora roda no motor Rust do PdfCraft, da storytold, e no PdfCraft para Android, da equipe ArtCraft. O vidro vem da biblioteca backdrop do Kyant0.</string>
     <string name="desk_filter_all">Tudo</string>
     <string name="desk_filter_notes">Notas</string>
     <string name="desk_filter_todo">Tarefas</string>
@@ -1100,8 +1094,6 @@
     <string name="gm_curve_ease">Entrada e saída suaves</string>
     <string name="gm_curve_linear">Linear</string>
     <string name="gm_reset">Redefinir padrões</string>
-    <string name="licences_row">Feito com código aberto</string>
-    <string name="licences_intro">O PDFora se apoia nestas obras de código aberto. Toque em uma para ver a licença; a seta abre o código-fonte.</string>
     <string name="licences_engines">Mecanismos de documentos</string>
     <string name="licences_interface">Interface</string>
     <string name="licences_type">Fontes</string>
