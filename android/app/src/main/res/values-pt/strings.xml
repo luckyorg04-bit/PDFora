@@ -143,10 +143,6 @@
     <string name="home_search_count_body">Procurar no documento mostra em que resultado está e quantos há, por exemplo 3 de 12.</string>
     <string name="home_version">Versão %1$s (motor %2$s)</string>
     <string name="home_version_copied">Versão copiada</string>
-    <string name="home_licences">Licenças de código aberto</string>
-    <string name="home_source_code">Código-fonte</string>
-    <string name="home_engine">Motor PdfCraft</string>
-    <string name="home_legal_notice">O PDFora é construído sobre o motor Rust do PdfCraft, da storytold, e sobre o PdfCraft para Android, da equipa ArtCraft. MIT OR Apache-2.0. O PDFora não está associado à Adobe; Acrobat é uma marca da Adobe Inc.</string>
     <string name="tools_compress_action">Comprimir</string>
     <string name="tools_compression_level">Nível de compressão:</string>
     <string name="tools_compress_high">Compressão alta</string>
@@ -748,8 +744,6 @@
     <string name="settings_reading">Leitura</string>
     <string name="settings_forms">Formulários</string>
     <string name="settings_about">Acerca de</string>
-    <string name="settings_credits_title">Feito com amigos</string>
-    <string name="settings_credits_body">O PDFora funciona com o motor Rust do PdfCraft, da storytold, e com o PdfCraft para Android, da equipa ArtCraft. O vidro vem da biblioteca backdrop do Kyant0.</string>
     <string name="desk_filter_all">Tudo</string>
     <string name="desk_filter_notes">Notas</string>
     <string name="desk_filter_todo">Tarefas</string>
@@ -1100,8 +1094,6 @@
     <string name="gm_curve_ease">Entrada e saída suaves</string>
     <string name="gm_curve_linear">Linear</string>
     <string name="gm_reset">Repor predefinições</string>
-    <string name="licences_row">Feito com código aberto</string>
-    <string name="licences_intro">O PDFora assenta nestas obras de código aberto. Toque numa para ver a licença; a seta abre o código-fonte.</string>
     <string name="licences_engines">Motores de documentos</string>
     <string name="licences_interface">Interface</string>
     <string name="licences_type">Tipos de letra</string>
