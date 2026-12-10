@@ -149,10 +149,6 @@
     <string name="home_search_count_body">Поиск в документе показывает, на каком вы результате и сколько их всего, например 3 из 12.</string>
     <string name="home_version">Версия %1$s (движок %2$s)</string>
     <string name="home_version_copied">Версия скопирована</string>
-    <string name="home_licences">Лицензии открытого ПО</string>
-    <string name="home_source_code">Исходный код</string>
-    <string name="home_engine">Движок PdfCraft</string>
-    <string name="home_legal_notice">PDFora построен на Rust-движке PdfCraft от storytold и на PdfCraft для Android от команды ArtCraft. MIT OR Apache-2.0. PDFora не связан с Adobe; Acrobat является товарным знаком Adobe Inc.</string>
     <string name="tools_compress_action">Сжать</string>
     <string name="tools_compression_level">Степень сжатия:</string>
     <string name="tools_compress_high">Сильное сжатие</string>
@@ -772,8 +768,6 @@
     <string name="settings_reading">Чтение</string>
     <string name="settings_forms">Формы</string>
     <string name="settings_about">О приложении</string>
-    <string name="settings_credits_title">Сделано с друзьями</string>
-    <string name="settings_credits_body">PDFora работает на Rust-движке PdfCraft от storytold и на PdfCraft для Android от команды ArtCraft. Его стекло — библиотека backdrop от Kyant0.</string>
     <string name="desk_filter_all">Все</string>
     <string name="desk_filter_notes">Заметки</string>
     <string name="desk_filter_todo">Задачи</string>
@@ -1130,8 +1124,6 @@
     <string name="gm_curve_ease">Плавно в начале и в конце</string>
     <string name="gm_curve_linear">Линейная</string>
     <string name="gm_reset">Восстановить значения по умолчанию</string>
-    <string name="licences_row">Сделано на открытом коде</string>
-    <string name="licences_intro">PDFora стоит на этих открытых проектах. Нажмите на любой, чтобы увидеть лицензию; стрелка открывает исходный код.</string>
     <string name="licences_engines">Движки документов</string>
     <string name="licences_interface">Интерфейс</string>
     <string name="licences_type">Шрифты</string>
