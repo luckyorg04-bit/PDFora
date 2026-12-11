@@ -88,10 +88,10 @@ import com.ghostgroup.pdfora.ui.glass.RoundedRectangle
 import com.ghostgroup.pdfora.ui.utils.AppLocale
 import java.util.Locale
 
-/** Artefact's repository: help, issues and source. */
+/** PDFora support and publisher information. */
 const val PDFORA_REPO = "https://github.com/luckyorg04-bit/PDFora"
 
-/** Settings, and its Licences page. */
+/** PDFora settings and legal information. */
 @Composable
 fun SettingsScreen(vm: AppViewModel) {
     var page by remember { mutableStateOf("root") }
@@ -187,6 +187,15 @@ private fun SettingsRoot(vm: AppViewModel, openGlass: () -> Unit, openReadAloudL
         item(key = "aboutpanel") {
             Panel {
                 SettingRow(
+                    LucideIcons.ShieldCheck, Candy.Sky, stringResource(R.string.settings_privacy_policy),
+                    { uri.openUri("https://github.com/luckyorg04-bit/PDFora/blob/main/PRIVACY.md") },
+                    first = true,
+                )
+                SettingRow(
+                    LucideIcons.ScrollText, Candy.Grape, stringResource(R.string.settings_terms),
+                    { uri.openUri("https://github.com/luckyorg04-bit/PDFora/blob/main/TERMS.md") },
+                )
+                SettingRow(
                     LucideIcons.Compass,
                     Candy.Sky,
                     stringResource(R.string.settings_show_welcome),
@@ -225,7 +234,7 @@ private fun SettingsRoot(vm: AppViewModel, openGlass: () -> Unit, openReadAloudL
     }
 }
 
-/** Choose the language used throughout Artefact. */
+/** Choose the language used throughout PDFora. */
 @Composable
 private fun AppLanguagePage(onBack: () -> Unit) {
     val context = LocalContext.current
@@ -344,7 +353,7 @@ private fun ReadAloudLanguagePage(onBack: () -> Unit) {
     }
 }
 
-/** The settings' foot: the mark, name and version (a long press copies it), the credits and notice. */
+/** The settings footer: PDFora identity, version and publisher contact. */
 @Composable
 private fun AppFooter(vm: AppViewModel) {
     val c = clear
@@ -356,7 +365,7 @@ private fun AppFooter(vm: AppViewModel) {
             .pointerInput(version) { detectTapGestures(onLongPress = { clipboard.setText(AnnotatedString(version)); vm.tell(copied) }) },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Image(painterResource(R.drawable.pdfora_mark), null, Modifier.size(44.dp))
+        Image(painterResource(R.drawable.ggi_brand_mark), null, Modifier.size(44.dp))
         Spacer(Modifier.height(8.dp))
         Text(stringResource(R.string.app_name), style = ClearType.BodyStrong, color = c.ink)
         Text(version, style = ClearType.Caption, color = c.inkSoft)
