@@ -1,8 +1,8 @@
 # PDFora Privacy Policy
 
-**Effective date:** 4 December 2026  
+**Effective date:** 11 December 2026  
 **App:** PDFora for Android  
-**Developer:** Ghost Group of Industries  
+**Developed and published by:** Ghost Group of Industries (GGI)  
 **Privacy contact:** lucky.org04@gmail.com
 
 PDFora is a document reader, editor and productivity app. This policy explains what information is handled by the app, why it is handled, and when it may be shared with third parties.
