@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- PDFora red brand field -->
-    <color name="window_background">#FF79000A</color>
-    <color name="ic_launcher_background">#FFE50914</color>
+    <!-- GGI black and silver brand field -->
+    <color name="window_background">#FF090B0F</color>
+    <color name="ic_launcher_background">#FF090B0F</color>
 
     <style name="Theme.Artefact" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/window_background</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowSplashScreenBackground">@color/window_background</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/pdfora_icon_foreground</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ggi_brand_mark</item>
         <item name="android:windowSplashScreenIconBackgroundColor">@color/ic_launcher_background</item>
     </style>
 
