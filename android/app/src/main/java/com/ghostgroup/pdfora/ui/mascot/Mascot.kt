@@ -65,9 +65,9 @@ enum class MascotMood { Idle, Thinking, Working, NeedsYou, Happy, Sad, Sleeping 
 /** What a mascot does to the phone when it hops (the app plays a haptic). */
 val LocalMascotHop = staticCompositionLocalOf<() -> Unit> { {} }
 
-private val SPARKLE = Color(0xFFFFD24A)
-private val SPARKLE_COOL = Color(0xFF7FD8FF)
-private val SWEAT = Color(0xFF7CC4F5)
+private val SPARKLE = Color(0xFFC6A15B)
+private val SPARKLE_COOL = Color(0xFFE2E4E6)
+private val SWEAT = Color(0xFFC6CBD2)
 
 /**
  * A living bot: breathes, blinks, glances around, tilts its head toward where
@@ -102,7 +102,7 @@ fun Mascot(
   val parts = remember(type) { shape.parts?.let { PathParser().parsePathString(it).toPath() } }
   // A sad bot loses a little colour.
   val grey by animateFloatAsState(if (mood == MascotMood.Sad) 0.32f else 0f, tween(900), label = "grey")
-  val base = color ?: Color(shape.color)
+  val base = color ?: Color(0xFFC6CBD2)
   val bodyColor = lerp(base, Color(0xFF8C9199), grey)
   val ink = inkFor(base)
   val hopFeedback = LocalMascotHop.current
