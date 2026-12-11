@@ -444,7 +444,7 @@ private fun ThemePicker(current: ThemeChoice, onPick: (ThemeChoice) -> Unit) {
 }
 
 /**
- * The wallpaper: Aurora (Artefact's own), Liquid (the old ClearPDF's) and a picture from the gallery,
+ * The wallpaper: GGI graphite-and-silver finishes and an optional picture from the gallery,
  * each a thumbnail, the chosen one ringed and ticked like the theme's. Custom picks a new picture
  * every time it is tapped.
  */
@@ -481,17 +481,19 @@ private fun WallpaperPicker(context: android.content.Context) {
                         .padding(4.dp).clip(RoundedRectangle(14.dp)),
                 ) {
                     when (w) {
-                        com.ghostgroup.pdfora.ui.glass.Wallpaper.Liquid ->
-                            Image(painterResource(if (c.dark) R.drawable.wallpaper_liquid_dark else R.drawable.wallpaper_liquid_light), null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+                        com.ghostgroup.pdfora.ui.glass.Wallpaper.Liquid -> Box(Modifier.fillMaxSize().drawBehind {
+                            drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(if (c.dark) listOf(Color(0xFF090B0F), Color(0xFF252A30)) else listOf(Color(0xFFF4F4F2), Color(0xFFD9DADD))))
+                            drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(listOf(Color(0xFFC6A15B).copy(alpha = 0.28f), Color.Transparent), androidx.compose.ui.geometry.Offset(size.width * 0.8f, size.height * 0.2f), size.width * 0.7f), size.width * 0.7f, androidx.compose.ui.geometry.Offset(size.width * 0.8f, size.height * 0.2f))
+                        })
                         com.ghostgroup.pdfora.ui.glass.Wallpaper.Custom ->
                             if (custom != null) Image(custom, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
                             else Box(Modifier.fillMaxSize().background(c.ink.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
                                 Icon(LucideIcons.ImagePlus, null, tint = c.inkSoft, modifier = Modifier.size(26.dp))
                             }
                         else -> Box(Modifier.fillMaxSize().drawBehind {
-                            drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(if (c.dark) listOf(Color(0xFF231A3D), Color(0xFF15122A)) else listOf(Color(0xFFDCD8F6), Color(0xFFC9C4EE))))
-                            drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(listOf(Color(0xFFB36BFF).copy(alpha = 0.55f), Color.Transparent), androidx.compose.ui.geometry.Offset(size.width * 0.8f, size.height * 0.2f), size.width * 0.7f), size.width * 0.7f, androidx.compose.ui.geometry.Offset(size.width * 0.8f, size.height * 0.2f))
-                            drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(listOf(Color(0xFF5AA9FF).copy(alpha = 0.45f), Color.Transparent), androidx.compose.ui.geometry.Offset(size.width * 0.15f, size.height * 0.85f), size.width * 0.7f), size.width * 0.7f, androidx.compose.ui.geometry.Offset(size.width * 0.15f, size.height * 0.85f))
+                            drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(if (c.dark) listOf(Color(0xFF090B0F), Color(0xFF171B20)) else listOf(Color(0xFFF3F3F1), Color(0xFFDADCE0))))
+                            drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(listOf(Color(0xFFC6A15B).copy(alpha = 0.28f), Color.Transparent), androidx.compose.ui.geometry.Offset(size.width * 0.8f, size.height * 0.2f), size.width * 0.7f), size.width * 0.7f, androidx.compose.ui.geometry.Offset(size.width * 0.8f, size.height * 0.2f))
+                            drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(listOf(Color(0xFFBFC3C8).copy(alpha = 0.28f), Color.Transparent), androidx.compose.ui.geometry.Offset(size.width * 0.15f, size.height * 0.85f), size.width * 0.7f), size.width * 0.7f, androidx.compose.ui.geometry.Offset(size.width * 0.15f, size.height * 0.85f))
                         })
                     }
                     if (on) Box(
@@ -513,18 +515,18 @@ private fun WallpaperPicker(context: android.content.Context) {
 /** A tiny desk in a theme's colours: its sky, a bloom, two cards and the dock. */
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawThemeDesk(choice: ThemeChoice) {
     fun desk(dark: Boolean) {
-        val sky = if (dark) listOf(Color(0xFF231A3D), Color(0xFF15122A)) else listOf(Color(0xFFDCD8F6), Color(0xFFC9C4EE))
+        val sky = if (dark) listOf(Color(0xFF090B0F), Color(0xFF171B20)) else listOf(Color(0xFFF3F3F1), Color(0xFFDADCE0))
         drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(sky))
         drawCircle(
-            androidx.compose.ui.graphics.Brush.radialGradient(listOf((if (dark) Color(0xFF7B4DDB) else Color(0xFFF2B8E4)).copy(alpha = 0.7f), Color.Transparent), androidx.compose.ui.geometry.Offset(size.width * 0.85f, size.height * 0.15f), size.width * 0.8f),
+            androidx.compose.ui.graphics.Brush.radialGradient(listOf(Color(0xFFC6A15B).copy(alpha = 0.30f), Color.Transparent), androidx.compose.ui.geometry.Offset(size.width * 0.85f, size.height * 0.15f), size.width * 0.8f),
             size.width * 0.8f, androidx.compose.ui.geometry.Offset(size.width * 0.85f, size.height * 0.15f),
         )
-        val ink = if (dark) Color.White else Color(0xFF1C1733)
+        val ink = if (dark) Color(0xFFF2F2F0) else Color(0xFF17191D)
         val w = size.width
         val h = size.height
         drawRoundRect(ink.copy(alpha = 0.85f), androidx.compose.ui.geometry.Offset(w * 0.12f, h * 0.12f), androidx.compose.ui.geometry.Size(w * 0.5f, h * 0.06f), androidx.compose.ui.geometry.CornerRadius(h * 0.03f))
-        val card1 = if (dark) Color(0xFF3B6E5A) else Color(0xFFBFE8D2)
-        val card2 = if (dark) Color(0xFF4A3F86) else Color(0xFFFFFFFF)
+        val card1 = if (dark) Color(0xFF252A30) else Color(0xFFD7D9DC)
+        val card2 = if (dark) Color(0xFF3A3328) else Color(0xFFF7F7F5)
         drawRoundRect(card1, androidx.compose.ui.geometry.Offset(w * 0.1f, h * 0.27f), androidx.compose.ui.geometry.Size(w * 0.38f, h * 0.4f), androidx.compose.ui.geometry.CornerRadius(w * 0.08f))
         drawRoundRect(card2, androidx.compose.ui.geometry.Offset(w * 0.52f, h * 0.27f), androidx.compose.ui.geometry.Size(w * 0.38f, h * 0.3f), androidx.compose.ui.geometry.CornerRadius(w * 0.08f))
         drawRoundRect(ink.copy(alpha = if (dark) 0.22f else 0.12f), androidx.compose.ui.geometry.Offset(w * 0.3f, h * 0.8f), androidx.compose.ui.geometry.Size(w * 0.4f, h * 0.1f), androidx.compose.ui.geometry.CornerRadius(h * 0.05f))
