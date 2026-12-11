@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.sp
 /** The app's reading face: Plus Jakarta Sans, the same as the glass screens (the old name stays for the viewer's code). */
 val Inter: FontFamily get() = com.ghostgroup.pdfora.ui.theme.Jakarta
 
-/** The colours the screens use beyond Material's roles (measured from the reference app's screens). */
+/** The GGI graphite, silver and champagne-gold colours used beyond Material's standard roles. */
 @Immutable
 data class PdfColors(
     val dark: Boolean,
@@ -83,8 +83,7 @@ val pdfColors: PdfColors @Composable get() = LocalPdfColors.current
 enum class ThemeChoice { System, Light, Dark }
 
 /**
- * The viewer's and tool screens' roles in Artefact's palette: cool grouped surfaces (Apple's),
- * the theme's ink, the system accents. (Inside [com.ghostgroup.pdfora.ui.theme.ClearTheme], so it follows the same theme.)
+ * The viewer and tool screens use the same GGI graphite, silver and champagne-gold palette as the rest of the app.
  */
 private fun pdfColorsFrom(cc: com.ghostgroup.pdfora.ui.theme.ClearColors): PdfColors {
     val candy = com.ghostgroup.pdfora.ui.theme.Candy
