@@ -217,7 +217,7 @@
     <string name="home_search_count_body">Find in a document shows which result you\'re on and how many there are, such as 3 of 12.</string>
 
     <!-- Settings: About PDFora -->
-    <string name="settings_publisher">Developed and published by GGI</string>
+    <string name="settings_publisher">Developed and published by Ghost Group of Industries</string>
     <string name="settings_support_email">lucky.org04@gmail.com</string>
     <string name="settings_rewarded_ads">Watch an ad · Skip interstitials for 30 minutes</string>
     <!-- %1$s is the app's version, %2$s the engine's version -->
