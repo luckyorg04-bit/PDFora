@@ -89,13 +89,13 @@ enum class ThemeChoice { System, Light, Dark }
 private fun pdfColorsFrom(cc: com.ghostgroup.pdfora.ui.theme.ClearColors): PdfColors {
     val candy = com.ghostgroup.pdfora.ui.theme.Candy
     val dark = cc.dark
-    val surface = if (dark) Color(0xFF12132B) else Color(0xFFF5F7FB)
-    val raised = if (dark) Color(0xFF1C1D3E) else Color(0xFFE9EDF4)
+    val surface = if (dark) Color(0xFF101317) else Color(0xFFF1F2F3)
+    val raised = if (dark) Color(0xFF1B1F24) else Color(0xFFE3E5E7)
     return PdfColors(
         dark = dark,
         surface = surface,
         surfaceRaised = raised,
-        pressed = if (dark) Color(0xFF2A2B52) else Color(0xFFDDE3EC),
+        pressed = if (dark) Color(0xFF30353B) else Color(0xFFD7D9DC),
         desk = cc.desk,
         pageEdge = if (dark) Color.Transparent else Color(0x1F000000),
         text = cc.ink,
@@ -104,15 +104,15 @@ private fun pdfColorsFrom(cc: com.ghostgroup.pdfora.ui.theme.ClearColors): PdfCo
         icon = cc.ink,
         divider = cc.line,
         handle = cc.inkFaint,
-        accent = candy.Sky,
-        onAccent = Color.White,
-        button = candy.Sky,
-        red = candy.Tomato,
+        accent = candy.Gold,
+        onAccent = Color(0xFF17191D),
+        button = candy.Gold,
+        red = Color(0xFFB64B4B),
         scrim = if (dark) Color(0x99000000) else Color(0x55000000),
-        toast = if (dark) Color(0xFF2A2B52) else Color(0xFF26324A),
+        toast = if (dark) Color(0xFF252A30) else Color(0xFF292D32),
         onToast = Color.White,
         label = cc.ink,
-        toolAccent = candy.Sky,
+        toolAccent = candy.Gold,
         navBand = surface,
         menu = surface,
         pageCard = raised,
@@ -120,7 +120,7 @@ private fun pdfColorsFrom(cc: com.ghostgroup.pdfora.ui.theme.ClearColors): PdfCo
         navigatorText = cc.ink,
         replyBorder = cc.inkSoft,
         switchOff = raised,
-        switchOn = candy.Lime,
+        switchOn = candy.Gold,
     )
 }
 
