@@ -99,16 +99,11 @@ private val OffsetPairConverter = TwoWayConverter<Pair<Offset, Offset>, Animatio
  */
 @Composable
 fun Aurora(mood: AuroraMood, modifier: Modifier = Modifier) {
-    // the old ClearPDF's glossy blobs: their hard, shaded edges are what the glass's lens bends at
-    // every rim, so the buttons over them read raised, as they did there
+    // Gallery images are user-selected; both built-in wallpapers use the GGI graphite/silver/gold palette.
     val custom = GlassSettings.customWallpaper
-    if (GlassSettings.wallpaper == Wallpaper.Liquid || (GlassSettings.wallpaper == Wallpaper.Custom && custom != null)) {
-        val dark = clear.dark
-        val image = if (GlassSettings.wallpaper == Wallpaper.Custom && custom != null) custom else ImageBitmap.imageResource(
-            if (dark) com.ghostgroup.pdfora.R.drawable.wallpaper_liquid_dark else com.ghostgroup.pdfora.R.drawable.wallpaper_liquid_light
-        )
+    if (GlassSettings.wallpaper == Wallpaper.Custom && custom != null) {
         androidx.compose.foundation.Image(
-            image, null, modifier.fillMaxSize(),
+            custom, null, modifier.fillMaxSize(),
             contentScale = androidx.compose.ui.layout.ContentScale.Crop,
             filterQuality = FilterQuality.Low,
         )
