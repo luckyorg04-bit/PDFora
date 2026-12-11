@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="window_background">#FF0E191E</color>
+    <color name="window_background">#FF090B0F</color>
 
     <style name="Theme.Artefact" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/window_background</item>
