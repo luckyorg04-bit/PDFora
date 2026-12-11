@@ -217,8 +217,8 @@
     <string name="home_search_count_body">Find in a document shows which result you\'re on and how many there are, such as 3 of 12.</string>
 
     <!-- Settings: About PDFora -->
-    <string name="settings_publisher">Published by GGI</string>
-    <string name="settings_support_email">Support: contact@ggi.in</string>
+    <string name="settings_publisher">Developed and published by GGI</string>
+    <string name="settings_support_email">lucky.org04@gmail.com</string>
     <string name="settings_rewarded_ads">Watch an ad · Skip interstitials for 30 minutes</string>
     <!-- %1$s is the app's version, %2$s the engine's version -->
     <string name="home_version">Version %1$s (engine %2$s)</string>
@@ -1387,8 +1387,10 @@
     <string name="settings_haptics">Haptic feedback</string>
     <string name="settings_reading">Reading</string>
     <string name="settings_forms">Forms</string>
-    <string name="settings_about">About</string>
+    <string name="settings_about">About &amp; Legal</string>
     <string name="settings_privacy_options">Privacy choices</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_terms">Terms &amp; Conditions</string>
     
     
     
