@@ -1,8 +1,8 @@
 # PDFora Terms and Conditions
 
-**Effective date:** 4 December 2026  
+**Effective date:** 11 December 2026  
 **App:** PDFora for Android  
-**Developer:** Ghost Group of Industries  
+**Developed and published by:** Ghost Group of Industries (GGI)  
 **Contact:** lucky.org04@gmail.com
 
 These Terms and Conditions ("Terms") apply to your access to and use of the PDFora Android application ("PDFora" or the "App"). By installing or using PDFora, you agree to these Terms. If you do not agree, do not use the App.
