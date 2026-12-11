@@ -1344,8 +1344,8 @@
     <string name="settings_custom">Custom</string>
     <string name="settings_general">General</string>
     <string name="settings_wallpaper">Wallpaper</string>
-    <string name="settings_wallpaper_liquid">Liquid</string>
-    <string name="settings_wallpaper_aurora">Aurora</string>
+    <string name="settings_wallpaper_liquid">Silver Flow</string>
+    <string name="settings_wallpaper_aurora">GGI Graphite</string>
     <string name="settings_wallpaper_custom">Gallery</string>
     <string name="settings_wallpaper_failed">Couldn\'t use that picture</string>
     <string name="settings_personalization">Personalization</string>
